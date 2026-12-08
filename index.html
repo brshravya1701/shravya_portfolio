@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name · Product designer</title>
+  <meta name="description" content="Portfolio of Your Name, a product designer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="styles.css?v=bk1">
+  <link rel="stylesheet" href="sections.css?v=sc4">
+  <link rel="stylesheet" href="footer.css?v=bf5">
+</head>
+<body>
+
+  <div class="ruler ruler--l" id="rulerL" aria-hidden="true"></div>
+  <div class="ruler ruler--r" id="rulerR" aria-hidden="true"></div>
+  <div class="guide guide--l" aria-hidden="true"></div>
+  <div class="guide guide--r" aria-hidden="true"></div>
+  <div class="colguide colguide--l" aria-hidden="true"></div>
+  <div class="colguide colguide--r" aria-hidden="true"></div>
+
+  <!-- Side menu: always open on wide screens, a drawer from the nav's Menu button on smaller ones.
+       Filled from content.js (side, chat) by side.js. -->
+  <aside class="side" id="side" aria-label="Menu">
+    <button type="button" class="side__close" id="sideClose" aria-label="Close menu"><span></span></button>
+    <a class="side__logo" href="#top" aria-label="Top"><i></i><i></i><i></i><i></i></a>
+    <h2 class="side__name" id="sideName"></h2>
+    <p class="side__role" id="sideRole"></p>
+    <p class="side__blurb" id="sideBlurb"></p>
+    <div class="anttrack" id="antTrack">
+      <button type="button" class="ant" id="ant" aria-label="Chat with Shravya">
+        <span class="ant__say" aria-hidden="true">!</span>
+        <span class="ant__tip" aria-hidden="true">Chat with Shravya</span>
+        <svg class="ant__svg" viewBox="0 0 20 10" width="40" height="20" aria-hidden="true" shape-rendering="crispEdges"></svg>
+      </button>
+    </div>
+    <p class="side__lab">Sections</p>
+    <ol class="side__list" id="sideSections"></ol>
+    <p class="side__lab">Links</p>
+    <ol class="side__list" id="sideLinks"></ol>
+    <button type="button" class="side__inspect" data-inspect aria-pressed="false">Inspect <i></i></button>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__logo" href="#top" aria-label="Top"></a>
+    <div class="nav__links">
+      <a href="#projects">Work</a>
+      <a href="about.html">About</a>
+      <a href="#arcade">Arcade</a>
+      <a href="#note">Contact</a>
+      <button type="button" class="nav__inspect" data-inspect aria-pressed="false">Inspect <i></i></button>
+      <button type="button" class="nav__menu" id="menuBtn" aria-controls="side" aria-expanded="false">Menu <i></i></button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="who"><b id="who-name"></b> <span id="who-role"></span></p>
+        <h1 class="headline">
+          <span class="rv" id="h-lead"></span>
+          <span class="rv"><span class="hword" id="word"></span><span class="cur" aria-hidden="true"></span> <span id="h-tail"></span></span>
+          <span class="rv muted" id="h-muted"></span>
+        </h1>
+        <div class="introrow">
+          <p class="intro" id="intro"></p>
+          <label class="tldr"><input type="checkbox" id="tldr"><i></i><span>TL;DR</span></label>
+        </div>
+      </div>
+      <canvas class="landscape" id="landscape" aria-hidden="true"></canvas>
+      <div class="lhint" id="lhint">
+        <button type="button" class="lhint__next" id="lnext"><i></i>Click the view to change it</button>
+        <span class="lhint__meta"><span id="lname"></span><span class="lhint__dots" id="ldots"></span><span id="lcount"></span></span>
+      </div>
+      <div class="rule" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></div>
+    </section>
+
+    <section class="work" id="projects">
+      <div class="wrap">
+        <div class="rowlab"><span><i class="sq"></i><span id="w-eyebrow"></span></span><span id="w-range"></span></div>
+        <h2 class="wtitle"><span id="w-title"></span><sup id="w-count"></sup></h2>
+        <p class="wsub" id="w-sub"></p>
+      </div>
+      <div class="projects" id="projectList"></div>
+    </section>
+
+    <section class="arcade" id="arcade" aria-labelledby="a-title">
+      <div class="wrap">
+        <div class="rowlab"><span><i class="sq"></i><span id="a-eyebrow"></span></span><span id="a-meta"></span></div>
+        <h2 class="wtitle" id="a-title"><span id="a-name"></span><sup id="a-count"></sup></h2>
+        <p class="wsub" id="a-sub"></p>
+      </div>
+      <div class="cabs" id="cabs"></div>
+    </section>
+  </main>
+
+  <!-- Chat with Shravya: slides in from the right when the ant is clicked -->
+  <aside class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chatTitle" aria-hidden="true">
+    <header class="chat__head">
+      <span class="chat__ant" id="chatAnt" aria-hidden="true"></span>
+      <div>
+        <h2 id="chatTitle"></h2>
+        <p class="chat__sub" id="chatSub"></p>
+      </div>
+      <button type="button" class="chat__close" id="chatClose" aria-label="Close chat"><span></span></button>
+    </header>
+    <div class="chat__msgs" id="chatMsgs" aria-live="polite"></div>
+    <div class="chat__chips" id="chatChips"></div>
+    <form class="chat__compose" id="chatForm">
+      <label class="sr" for="chatInput">Your message</label>
+      <textarea id="chatInput" rows="1" placeholder="Ask something…"></textarea>
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:120px 24px;text-align:center">This portfolio needs JavaScript. Please enable it.</p></noscript>
+
+  <script src="content.js?v=bk6"></script>
+  <script src="side.js?v=nn3"></script>
+  <script src="polaroids.js?v=sc2"></script>
+  <script src="letter.js?v=sc3"></script>
+  <script src="footer.js?v=bf6"></script>
+  <script src="main.js?v=bk1"></script>
+  <script src="arcade.js?v=nn1"></script>
+</body>
+</html>

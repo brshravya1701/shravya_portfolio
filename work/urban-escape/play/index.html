@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urban Escape · playable copy</title>
+<meta name="robots" content="noindex">
+<style>html,body{margin:0;padding:0;background:#05071a}</style>
+</head>
+<body>
+<link rel="stylesheet" href="assets/midnight-run.min.css" blocking="render">
+<link rel="preload" href="assets/midnight-run-title.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/midnight-run-press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/midnight-run-silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/midnight-run-vt323.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/midnight-run-press-start-2p.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Silkscreen';
+    src: url('assets/midnight-run-silkscreen-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Silkscreen';
+    src: url('assets/midnight-run-silkscreen-700.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'VT323';
+    src: url('assets/midnight-run-vt323.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+<script src="assets/midnight-run.min.js" defer data-testid="midnight-run-script"></script>
+
+<div
+  class="mrun"
+  id="mrun"
+  data-testid="midnight-run"
+  data-shop-url=""
+  data-reward-code=""
+>
+  <section class="mrun-stage" id="mrun-stage" aria-label="Urban Escape" data-testid="midnight-run-stage">
+  <canvas
+    id="mrun-scene"
+    class="mrun-scene"
+    role="img"
+    aria-label="Pixel-art night scene: a full moon over a haunted house behind an open iron gate. An Urbano man in an orange polo stands in front of the gate while a large purple monster with glowing yellow eyes reaches toward him."
+  ></canvas>
+  <div class="mrun-crt" aria-hidden="true"></div>
+
+  <div class="mrun-hud" aria-hidden="true">
+    <img class="mrun-hud__logo" src="assets/midnight-run-urbano-logo.svg" alt="" width="108" height="20">
+    <span>HI <b>031031</b></span>
+  </div>
+
+  <section class="mrun-title" aria-labelledby="mrun-game-title">
+    <h1 id="mrun-game-title"><img class="mrun-title__logo" src="assets/midnight-run-title.webp" alt="Urban Escape" width="1000" height="494" fetchpriority="high"></h1>
+    <p class="mrun-title__offer">Outrun the monster. Unlock <b>20% OFF</b></p>
+  </section>
+
+  <section class="mrun-panel">
+    <p class="mrun-panel__desc">Enter the haunted grounds, outrun the monster, and discover your perfect fit.</p>
+    <p class="mrun-panel__lives mrun-is-off" id="mrun-lives-note" role="status" data-testid="midnight-run-lives-left"></p>
+    <button class="mrun-cta" type="button" data-start-game data-testid="midnight-run-start">
+      <svg class="mrun-cta__arrow" viewBox="0 0 5 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v9H0zM1 1h1v7H1zM2 2h1v5H2zM3 3h1v3H3zM4 4h1v1H4z"/></svg>ENTER IF YOU DARE
+    </button>
+    <p class="mrun-panel__note">A Halloween challenge by Urbano.</p>
+    
+    <div class="mrun-locked mrun-is-off" id="mrun-locked" role="status" data-testid="midnight-run-locked">
+      <p class="mrun-locked__title" id="mrun-locked-title"></p>
+      <p class="mrun-locked__text" id="mrun-locked-text"></p>
+      <div class="mrun-greward__coupon mrun-is-off" id="mrun-locked-code-row">
+        <p class="mrun-greward__code"><span>YOUR CODE</span><b id="mrun-locked-code"></b></p>
+        <button class="mrun-gcopy" id="mrun-locked-copy" type="button" data-testid="midnight-run-locked-copy">COPY</button>
+      </div>
+      <p class="mrun-greward__terms mrun-is-off" id="mrun-locked-terms">T&amp;C Apply</p>
+    </div>
+  </section>
+</section>
+
+  <section class="mrun-game" id="mrun-game" hidden aria-label="Urban Escape" data-testid="midnight-run-game">
+  <div class="mrun-game__frame" id="mrun-game-frame">
+    <canvas class="mrun-game__canvas" id="mrun-game-canvas" role="img" aria-label="Pixel-art graveyard chase: the Urbano Man runs along a path while a purple monster follows."></canvas>
+    <div class="mrun-game__crt" aria-hidden="true"></div>
+    <div class="mrun-gbar">
+      <img class="mrun-glogo" src="assets/midnight-run-urbano-logo.svg" alt="" width="108" height="20">
+      <div class="mrun-ghud mrun-is-off" id="mrun-g-hud">
+        <p class="mrun-ghud__lives" id="mrun-g-lives" role="img" aria-label="3 of 3 lives left"><span class="mrun-ghud__label">LIVES</span><span class="mrun-ghud__hearts" id="mrun-g-hearts"></span></p>
+        <p class="mrun-ghud__fit mrun-is-off" id="mrun-g-fit"><span>FIT</span> <b id="mrun-g-fit-name">-</b></p>
+      </div>
+    </div>
+
+    <p class="mrun-gbanner" id="mrun-g-banner" aria-hidden="true"><span class="mrun-gbanner__main"></span><span class="mrun-gbanner__sub"></span></p>
+    <p class="mrun-sr-only" id="mrun-g-live" role="status" aria-live="polite"></p>
+    <button class="mrun-gskip mrun-is-off" id="mrun-g-skip" type="button" data-testid="midnight-run-skip">SKIP <span aria-hidden="true">▶▶</span></button>
+
+    <div class="mrun-gcontrols mrun-is-off" id="mrun-g-controls">
+      <p class="mrun-gcontrols__hint mrun-is-off" id="mrun-g-hint"></p>
+      <button class="mrun-gjump" id="mrun-g-jump" type="button" tabindex="-1" data-testid="midnight-run-jump">JUMP</button>
+    </div>
+
+    <div class="mrun-gdim mrun-is-off" id="mrun-g-dim"></div>
+
+    <section class="mrun-gdialogue mrun-is-off" id="mrun-g-dialogue" role="dialog" aria-live="polite" aria-labelledby="mrun-g-dialogue-name" data-testid="midnight-run-dialogue">
+      <div class="mrun-gdialogue__box" id="mrun-g-dialogue-box">
+        <p class="mrun-gdialogue__name" id="mrun-g-dialogue-name">URBANO MAN</p>
+        <p class="mrun-gdialogue__text" id="mrun-g-dialogue-text"></p>
+        <div class="mrun-gdialogue__foot">
+          <span class="mrun-gdialogue__dots" id="mrun-g-dialogue-dots" aria-hidden="true"></span>
+          <button class="mrun-gdialogue__skip mrun-is-off" id="mrun-g-dialogue-skip" type="button" data-testid="midnight-run-dialogue-skip">SKIP</button>
+          <button class="mrun-cta mrun-gdialogue__next" id="mrun-g-dialogue-next" type="button" data-testid="midnight-run-dialogue-next">CONTINUE ▶</button>
+        </div>
+      </div>
+      <i class="mrun-gdialogue__tail" id="mrun-g-dialogue-tail" aria-hidden="true"></i>
+    </section>
+
+    <section class="mrun-gpanel mrun-gpanel--fit mrun-is-off" id="mrun-g-fitpanel" role="dialog" aria-modal="true" aria-labelledby="mrun-g-fit-title" data-testid="midnight-run-fit">
+      <h2 id="mrun-g-fit-title">THAT WAS TOO CLOSE!</h2>
+      <p class="mrun-gpanel__copy" id="mrun-g-fit-copy">Those old jeans aren’t helping. Pick an Urbano fit and outrun the night</p>
+      <div class="mrun-gfits" id="mrun-g-fits" role="radiogroup" aria-label="Urbano fit"></div>
+      <p class="mrun-gpanel__error mrun-is-off" id="mrun-g-fit-error" role="alert">SELECT A FIT TO CONTINUE</p>
+      <button class="mrun-cta mrun-gcta" id="mrun-g-lock" type="button" data-testid="midnight-run-lock-fit">LOCK IN YOUR FIT</button>
+    </section>
+
+    <section class="mrun-gpanel mrun-gpanel--over mrun-is-off" id="mrun-g-over" role="dialog" aria-modal="true" aria-labelledby="mrun-g-over-title" data-testid="midnight-run-game-over">
+      <p class="mrun-gpanel__tag" id="mrun-g-over-tag">NO LIVES LEFT</p>
+      <h2 id="mrun-g-over-title">THE NIGHT CAUGHT UP WITH YOU!</h2>
+      <p class="mrun-gpanel__copy" id="mrun-g-over-copy">The monster got you this time. Ready for another escape?</p>
+      <div class="mrun-gpanel__hearts" id="mrun-g-over-lives" role="img" aria-label="0 of 3 lives left"></div>
+      <button class="mrun-cta mrun-gcta" id="mrun-g-over-retry" type="button" data-testid="midnight-run-retry">TRY AGAIN</button>
+      <button class="mrun-glink" id="mrun-g-over-exit" type="button" data-testid="midnight-run-over-exit">GO BACK TO THE START</button>
+    </section>
+
+    <section class="mrun-gpanel mrun-gpanel--reward mrun-is-off" id="mrun-g-reward" role="dialog" aria-modal="true" aria-labelledby="mrun-g-reward-title" data-testid="midnight-run-reward">
+      <h2 id="mrun-g-reward-title">MADE IT OUT ALIVE!</h2>
+      <p class="mrun-greward__off" id="mrun-g-reward-off">20% OFF</p>
+      <div class="mrun-greward__coupon mrun-is-off" id="mrun-g-reward-code-row">
+        <p class="mrun-greward__code"><span>YOUR CODE</span><b id="mrun-g-reward-code"></b></p>
+        <button class="mrun-gcopy" id="mrun-g-copy" type="button" data-testid="midnight-run-copy-code">COPY</button>
+      </div>
+      <p class="mrun-greward__terms mrun-is-off" id="mrun-g-reward-terms">T&amp;C Apply</p>
+      <button class="mrun-cta mrun-gcta" id="mrun-g-shop" type="button" data-testid="midnight-run-shop">SHOP URBANO</button>
+      <button class="mrun-glink" id="mrun-g-exit" type="button" data-testid="midnight-run-exit">GO BACK TO THE START</button>
+    </section>
+  </div>
+</section>
+
+</div>
+
+
+
+</body>
+</html>

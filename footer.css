@@ -1,0 +1,48 @@
+/* =====================================================================
+ * Footer: a pixel meadow of sunflowers, with bees and a net.
+ * Same look as the lake landscape on the home page: a grid of small square cells with a thin gap,
+ * everything moves in whole cells. footer.js adds it to every page and draws the meadow on a canvas.
+ * ===================================================================== */
+.mf { position: relative; z-index: 3; margin-top: clamp(150px, 22vh, 240px); }
+.mf__in { width: var(--col, min(752px, calc(100vw - 48px))); margin: 0 auto; text-align: center; }
+.mf__lab { display: flex; align-items: center; justify-content: center; gap: 10px; font: 400 10px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8b93a1; }
+.mf__lab i { width: 6px; height: 6px; background: var(--ink, #1f2937); }
+.mf__name { margin-top: 22px; font-weight: 500; font-size: clamp(40px, 6vw, 63px); line-height: 1.045; letter-spacing: -.056em; color: var(--ink, #1f2937); }
+.mf__name .cur { display: inline-block; width: .42em; height: .74em; margin-left: .07em; background: var(--blue, #4e80d8); vertical-align: -.03em; animation: mf-blink 1.1s steps(2, start) infinite; }
+@keyframes mf-blink { 50% { opacity: .15; } }
+.mf__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 36px; list-style: none; }
+.mf__links a { display: inline-block; padding: 10px 14px; border: 1px solid var(--line, #e6e9f0); border-radius: 7px; background: #fff; font: 400 10.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink, #1f2937); text-decoration: none; transition: border-color .2s, color .2s; }
+.mf__links a:hover { border-color: var(--blue, #4e80d8); color: var(--blue, #4e80d8); }
+.mf__hint { max-width: 36em; margin: 36px auto 0; font: 400 13px/1.7 'Geist Mono', ui-monospace, monospace; letter-spacing: -.015em; color: #9aa2ae; }
+.mf__hint b { font-weight: 500; color: var(--ink, #1f2937); }
+.mf__small { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 22px; font: 400 10px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.mf__small a, .mf__small button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; color: #8b93a1; border-radius: 3px; transition: color .2s; }
+.mf__small a:hover, .mf__small button:hover { color: var(--ink, #1f2937); }
+.mf__small svg { width: 10px; height: 10px; fill: currentColor; }
+.mf__links a:focus-visible, .mf__small a:focus-visible, .mf__small button:focus-visible, .mf__field:focus-visible, .mf__btn:focus-visible { outline: 2px solid var(--blue, #4e80d8); outline-offset: 3px; }
+
+/* the meadow: one canvas, in the same cell grid as the landscape */
+.mf__field { position: relative; height: 330px; margin-top: 64px; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.mf--ruled .mf__field { margin-left: 60px; margin-right: 60px; }   /* between the guide lines, like the landscape */
+.mf__field[data-net="on"] { cursor: none; }
+.mf__cv { position: absolute; left: 0; bottom: 0; display: block; image-rendering: pixelated; }
+
+.mf__bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 8px; pointer-events: none; }
+.mf__btn { all: unset; position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line, #e6e9f0); border-radius: 7px; background: #fff; cursor: pointer; pointer-events: auto; transition: border-color .2s, background .2s, scale .12s; }
+.mf__btn:hover { border-color: #c3c8d4; }
+.mf__btn:active { scale: .94; }
+.mf__btn[aria-pressed="true"] { border-color: var(--blue, #4e80d8); background: #eaf0fb; }
+.mf__btn:disabled { opacity: .45; cursor: not-allowed; }
+.mf__btn svg { display: block; shape-rendering: crispEdges; }
+.mf__btn .plus { position: absolute; top: -4px; right: -4px; display: grid; place-items: center; width: 14px; height: 14px; background: var(--ink, #1f2937); color: #fff; font: 500 11px/1 'Geist Mono', ui-monospace, monospace; }
+.mf__count { position: absolute; top: 52px; left: 50%; translate: -50% 4px; padding: 7px 10px; border-radius: 4px; background: #eaf0fb; font: 400 10px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--blue, #4e80d8); opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s; }
+.mf__count[data-on] { opacity: 1; translate: -50% 0; }
+.mf__plus { position: absolute; z-index: 2; font: 500 13px/1 'Geist Mono', ui-monospace, monospace; color: var(--blue, #4e80d8); pointer-events: none; animation: mf-up .9s steps(8) forwards; }
+@keyframes mf-up { 0% { opacity: 0; transform: translate(-50%, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -30px); } }
+
+@media (max-width: 640px) {
+  .mf { margin-top: 120px; }
+  .mf--ruled .mf__field { margin-left: 12px; margin-right: 12px; }
+  .mf__field { height: 280px; margin-top: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .mf__name .cur { animation: none; } .mf__plus { animation-duration: .01s; } }

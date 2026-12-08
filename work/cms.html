@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS Collections · Case study · Shravya BR</title>
+  <meta name="description" content="How I designed the collections experience from 0 to 1 for an internal CMS used across multiple brands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=nn1">
+  <link rel="stylesheet" href="../case.css?v=nn10">
+  <link rel="stylesheet" href="nautinati.css?v=nn5">
+  <link rel="stylesheet" href="cms.css?v=cm1">
+  <link rel="stylesheet" href="../footer.css?v=bf5">
+</head>
+<!-- data-home: where the home page is, so the side menu and chat links work from here.
+     "nn" is the shared story layout (nautinati.css); "cm" adds the CMS colours and blocks. -->
+<body class="nn cm" data-home="../">
+
+  <div class="ruler ruler--l" id="rulerL" aria-hidden="true"></div>
+  <div class="ruler ruler--r" id="rulerR" aria-hidden="true"></div>
+  <div class="guide guide--l" aria-hidden="true"></div>
+  <div class="guide guide--r" aria-hidden="true"></div>
+
+  <main class="cs" id="top">
+    <div class="cs-top">
+      <a href="../#projects"><span aria-hidden="true">←</span> Selected work</a>
+      <span><em class="no">Case study · 04</em><a class="alt" href="cms-new.html">Structured layout</a></span>
+      <button type="button" class="cs-menu" id="menuBtn" aria-controls="side" aria-expanded="false">Menu <i></i></button>
+    </div>
+
+    <!-- ✏️ Header + quick overview -->
+    <header class="nh band">
+      <div>
+        <p class="cs-eyebrow">Internal CMS · 0 to 1 <i aria-hidden="true"></i></p>
+        <h1>CMS Collections</h1>
+        <p class="nh__sum">How I designed the collections experience from 0 to 1 for an internal CMS used across multiple brands.</p>
+        <p class="cm-about">Collections is a CMS feature that helps teams create, organize, publish and manage product collections across brands, stores and sales channels.</p>
+        <dl class="cs-facts">
+          <div><dt>Status</dt><dd>0 to 1</dd></div>
+          <div><dt>Industry</dt><dd>E-commerce CMS</dd></div>
+          <div><dt>Goal</dt><dd>Make collection management faster and scalable</dd></div>
+          <div><dt>Project</dt><dd>Manual + automated collections</dd></div>
+        </dl>
+      </div>
+      <figure class="shot">
+        <div class="stage stage--wide" style="--bg:var(--brand)">
+          <video class="screen" muted loop playsinline preload="metadata" width="1200" height="760" poster="cms/preview-poster.webp" aria-label="The collections list, the add collection form, the rule builder and the progress page"><source src="cms/preview.mp4" type="video/mp4"></video>
+        </div>
+        <figcaption class="lab">Listing, building, rules and progress</figcaption>
+      </figure>
+    </header>
+
+    <!-- Table of contents -->
+    <nav class="toc band" aria-label="Table of contents">
+      <ol>
+        <li><a href="#top"><b>01</b>Overview</a></li>
+        <li><a href="#users"><b>02</b>Users and problem</a></li>
+        <li><a href="#process"><b>03</b>Design process</a></li>
+        <li><a href="#flows"><b>04</b>Wireframes and flows</a></li>
+        <li><a href="#building"><b>05</b>Building a collection</a></li>
+        <li><a href="#modes"><b>06</b>Manual and automated</a></li>
+        <li><a href="#scale"><b>07</b>Scale and trust</a></li>
+        <li><a href="#impact"><b>08</b>Impact and learnings</a></li>
+      </ol>
+    </nav>
+
+    <!-- 02 -->
+    <section class="s band" id="users" aria-labelledby="h-users">
+      <header class="s__head rvl">
+        <p class="kicker">Users</p>
+        <h2 id="h-users">Who are the target users?</h2>
+      </header>
+      <ul class="users rvl">
+        <li><span aria-hidden="true">👥</span>Catalog Teams</li>
+        <li><span aria-hidden="true">🏪</span>Merchandising</li>
+        <li><span aria-hidden="true">🫡</span>Category Teams</li>
+        <li><span aria-hidden="true">🤔</span>SEO &amp; Content</li>
+      </ul>
+    </section>
+
+    <section class="s band" aria-labelledby="h-problem">
+      <header class="s__head rvl">
+        <p class="kicker">The problem</p>
+        <h2 id="h-problem">The problem behind pretty PLPs</h2>
+        <p class="s__lead">Merchandising teams relied on multiple disconnected tools to manage collections, products and media. We set out to unify everything into one intuitive CMS.</p>
+      </header>
+      <div class="duo">
+        <article class="need rvl" style="--bg:var(--p6)">
+          <span class="need__icon" aria-hidden="true">📂</span>
+          <h3>Fragmented catalog operation</h3>
+          <p>Catalog management relied on <b>disconnected tools, spreadsheets and manual workflows</b>, making bulk updates hard to track and everyday operations <b>inefficient</b>.</p>
+        </article>
+        <article class="need rvl" style="--bg:var(--soft)">
+          <span class="need__icon" aria-hidden="true">👀</span>
+          <h3>Limited visibility</h3>
+          <p>Product media <b>uploads lacked a streamlined experience</b>, and teams had little visibility into changes and ownership. This made <b>collaboration and catalog management</b> more challenging.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="s band" id="process" aria-labelledby="h-process">
+      <header class="s__head rvl">
+        <p class="kicker">Process</p>
+        <h2 id="h-process">My design process</h2>
+      </header>
+      <ol class="road rvl">
+        <li><b>01</b><h3>Research</h3><p>Understanding the issue and collecting the necessary data and context.</p></li>
+        <li><b>02</b><h3>Problem definition</h3><p>After getting more context, going a step further to properly frame the problem.</p></li>
+        <li><b>03</b><h3>Design exploration</h3><p>Exploring collection listing, detail view, rule builder, publishing, SEO, media upload and operational states.</p></li>
+        <li><b>04</b><h3>Usability testing</h3><p>Validating whether users could easily create rules, review products, manage publishing and understand system status.</p></li>
+        <li><b>05</b><h3>Handoff and monitoring</h3><p>Delivering final specs to developers and tracking usability feedback, edge cases and future improvements.</p></li>
+      </ol>
+    </section>
+
+    <section class="s band" aria-labelledby="h-storm">
+      <header class="s__head rvl">
+        <p class="kicker">Brainstorming with the team</p>
+        <h2 id="h-storm">What can the collection flow look like?</h2>
+      </header>
+      <ul class="bubbles rvl">
+        <li>Create manual and automated collections in one place</li>
+        <li>Rule builder should feel simple, not scary</li>
+        <li>Show product match logic clearly: all / any / mixed conditions</li>
+        <li>Publishing controls should be visible upfront</li>
+        <li>Scheduling should help teams plan launches</li>
+        <li>Image uploads need alt text and quick edit actions</li>
+        <li>Bulk edit should save time for merchandisers</li>
+        <li>Import/export should support large catalogue operations</li>
+        <li>Progress and audit logs build trust in operations</li>
+        <li>Multi-tenant setup should work across brands without redesigning the flow</li>
+      </ul>
+    </section>
+
+    <!-- 04 -->
+    <section class="s band" id="flows" aria-labelledby="h-wires">
+      <header class="s__head rvl">
+        <p class="kicker">Wireframes</p>
+        <h2 id="h-wires">How the collection flow started to take shape</h2>
+        <p class="s__lead">Before moving into polished UI, I mapped the collection workflow through a few wireframes to validate structure, logic and usability.</p>
+      </header>
+      <div class="wires">
+        <figure class="shot rvl">
+          <div class="wires__box"><img src="cms/wire-1.webp" alt="Wireframe of the collections list" width="525" height="344" loading="lazy"></div>
+          <figcaption><b>1. Collection listing</b><span>Started from the list view so teams could scan and act fast.</span></figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="wires__box"><img src="cms/wire-2.webp" alt="Wireframe of the create collection page" width="525" height="283" loading="lazy"></div>
+          <figcaption><b>2. Create collection</b><span>Kept manual and automated creation in one flow.</span></figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="wires__box"><img src="cms/wire-3.webp" alt="Wireframe of the rule builder" width="525" height="267" loading="lazy"></div>
+          <figcaption><b>3. Rule builder</b><span>Split complex logic into rules and groups.</span></figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="wires__box"><img src="cms/wire-4.webp" alt="Wireframe of publishing, with a schedule calendar" width="360" height="339" loading="lazy"></div>
+          <figcaption><b>4. Publish and review</b><span>Made publishing details visible before saving.</span></figcaption>
+        </figure>
+      </div>
+      <p class="s__take rvl">Wireframes helped me crack the flow <em>before polishing the UI</em></p>
+    </section>
+
+    <section class="s band" aria-labelledby="h-beast">
+      <header class="s__head rvl">
+        <p class="kicker">Flows</p>
+        <h2 id="h-beast">Breaking the beast into flows</h2>
+      </header>
+      <div class="flows">
+        <figure class="half rvl">
+          <div class="flows__box flows__box--top"><img src="cms/flow-listing.webp" alt="Collections list with status, product counts and conditions" width="1000" height="775" loading="lazy"></div>
+          <figcaption><i>01</i>Collection listing</figcaption>
+        </figure>
+        <figure class="half rvl">
+          <div class="flows__box flows__box--top"><img src="cms/flow-detail.webp" alt="Collection detail page" width="700" height="906" loading="lazy"></div>
+          <figcaption><i>02</i>Collection detail</figcaption>
+        </figure>
+        <figure class="rvl">
+          <div class="flows__box"><img src="cms/flow-manual.webp" alt="Add products window with search and checkboxes" width="383" height="246" loading="lazy"></div>
+          <figcaption><i>03</i>Manual collection</figcaption>
+        </figure>
+        <figure class="rvl">
+          <div class="flows__box"><img src="cms/flow-rules.webp" alt="Choosing between a manual and an automated collection" width="444" height="245" loading="lazy"></div>
+          <figcaption><i>04</i>Rule builder</figcaption>
+        </figure>
+        <figure class="rvl">
+          <div class="flows__box"><img src="cms/flow-seo.webp" alt="Search engine listing and metafields" width="401" height="267" loading="lazy"></div>
+          <figcaption><i>05</i>SEO</figcaption>
+        </figure>
+        <figure class="half rvl">
+          <div class="flows__box"><img src="cms/flow-import.webp" alt="Import collections by CSV window" width="533" height="358" loading="lazy"></div>
+          <figcaption><i>06</i>Import / export</figcaption>
+        </figure>
+        <figure class="half rvl">
+          <div class="flows__box"><img src="cms/flow-audit.webp" alt="Audit log table of who changed what and when" width="419" height="350" loading="lazy"></div>
+          <figcaption><i>07</i>Audit log</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="s band" id="building" aria-labelledby="h-build">
+      <header class="s__head rvl">
+        <p class="kicker">The form</p>
+        <h2 id="h-build">Building a collection</h2>
+        <p class="s__lead">A single, structured form that brings PLP essentials into one place.</p>
+      </header>
+      <div class="anat rvl">
+        <div class="anat__shot">
+          <img src="cms/form.webp" alt="The add collection form: title, collection type, products, search engine listing, with publishing, media and audit log on the right" width="1200" height="1554" loading="lazy">
+          <i class="mk" style="left:25%;top:29%" aria-hidden="true">1</i>
+          <i class="mk amber" style="left:25%;top:47%" aria-hidden="true">2</i>
+          <i class="mk" style="left:92%;top:11%" aria-hidden="true">3</i>
+          <i class="mk" style="left:25%;top:71%" aria-hidden="true">4</i>
+          <i class="mk amber" style="left:92%;top:72%" aria-hidden="true">5</i>
+        </div>
+        <ul class="anat__col anat__col--l">
+          <li style="--y:29%;--o:1"><i class="mk" aria-hidden="true">1</i><h3>Manual vs automated</h3><p>Users can choose the right collection type for their use case: curated or rule based.</p></li>
+          <li class="amber" style="--y:49%;--o:2"><i class="mk" aria-hidden="true">2</i><h3>Easy product add</h3><p>Quick search and bulk add help users include the right products without extra navigation.</p></li>
+          <li style="--y:71%;--o:4"><i class="mk" aria-hidden="true">4</i><h3>SEO in context</h3><p>Edit title, meta description and URL without leaving the page.</p></li>
+        </ul>
+        <ul class="anat__col anat__col--r">
+          <li style="--y:11%;--o:3"><i class="mk" aria-hidden="true">3</i><h3>Right-rail organization</h3><p>Publishing, media, banners and history stay on the right for easy scanning and focus.</p></li>
+          <li class="amber" style="--y:72%;--o:5"><i class="mk" aria-hidden="true">5</i><h3>Audit and changes</h3><p>Track who changed what and when, to keep the content reliable.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="s band" id="modes" aria-labelledby="h-modes">
+      <header class="s__head rvl">
+        <p class="kicker">Two ways to create</p>
+        <h2 id="h-modes">Manual + automated collections</h2>
+        <p class="s__lead">Collections can be created in two ways, depending on how merchandising teams work. For campaign-specific collections, users can manually curate products for complete control. For recurring merchandising, automated collections use rule-based logic to keep including products that match predefined conditions, reducing manual effort while keeping collections up to date.</p>
+      </header>
+      <div class="duo modes">
+        <figure class="shot rvl">
+          <div class="stage" style="--bg:var(--soft)"><video class="screen" muted loop playsinline preload="none" width="960" height="1200" poster="cms/manual-poster.webp" aria-label="Manual collection: pick the type, add products in a window, then see them in the form"><source src="cms/manual.mp4" type="video/mp4"></video></div>
+          <figcaption><b>1. Manual collection</b><span>Pick the type, handpick the products, check the list.</span></figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="stage" style="--bg:var(--p6)"><video class="screen" muted loop playsinline preload="none" width="960" height="1200" poster="cms/automated-poster.webp" aria-label="Automated collection: choose fields, operators and values, then set how products must match"><source src="cms/automated.mp4" type="video/mp4"></video></div>
+          <figcaption><b>2. Automated collection</b><span>Build the conditions, choose how products match, save.</span></figcaption>
+        </figure>
+      </div>
+      <ol class="quad rvl">
+        <li><b>1. Choose collection type</b><span>Start by selecting whether the collection will be manually curated or automatically managed using rules.</span></li>
+        <li class="amber"><b>2. Add products or define rules</b><span>Handpick products for manual collections, or build conditions that automatically include matching products.</span></li>
+        <li><b>3. Preview and validate</b><span>Review the collection, verify the matching products, and make adjustments before publishing.</span></li>
+        <li class="amber"><b>4. Publish collection</b><span>Schedule or publish the collection to the selected sales channels with confidence.</span></li>
+      </ol>
+    </section>
+
+    <!-- 07 -->
+    <section class="s band" id="scale" aria-labelledby="h-scale">
+      <header class="s__head rvl">
+        <p class="kicker">Bulk work</p>
+        <h2 id="h-scale">Managing collections at scale</h2>
+        <p class="s__lead">These collection operations often involve large amounts of data. Users can import, export and monitor progress while receiving clear feedback on each step until the operation is complete.</p>
+      </header>
+      <figure class="shot reel rvl">
+        <div class="stage stage--wide" style="--bg:var(--soft)"><video class="screen" muted loop playsinline preload="none" width="1200" height="928" poster="cms/scale-poster.webp" aria-label="The collections list, importing a CSV, the import progress and the progress updates page"><source src="cms/scale.mp4" type="video/mp4"></video></div>
+        <figcaption class="lab">Collection listing → Import / export → Progress visibility</figcaption>
+      </figure>
+      <ol class="quad rvl">
+        <li><b>1. Scan first, act fast</b><span>The listing view prioritizes status, product conditions and quick actions.</span></li>
+        <li class="amber"><b>2. Bulk work needs confidence</b><span>Import/export flows include previews, states and confirmation.</span></li>
+        <li><b>3. Long-running tasks stay visible</b><span>Progress UI prevents users from wondering what happened.</span></li>
+        <li class="amber"><b>4. Feedback closes the loop</b><span>Toasters and finished states confirm outcomes.</span></li>
+      </ol>
+    </section>
+
+    <section class="s band" aria-labelledby="h-trust">
+      <header class="s__head rvl">
+        <p class="kicker">Governance</p>
+        <h2 id="h-trust">Building trust into the system</h2>
+      </header>
+      <figure class="shot reel rvl">
+        <div class="stage stage--wide" style="--bg:var(--p6)"><video class="screen" muted loop playsinline preload="none" width="1152" height="768" poster="cms/trust-poster.webp" aria-label="Managing sales channels, the audit log and a confirmation before discarding"><source src="cms/trust.mp4" type="video/mp4"></video></div>
+        <figcaption class="lab">Publish / schedule → Audit log → Confirmation before destructive actions</figcaption>
+      </figure>
+      <ol class="quad rvl">
+        <li><b>1. Publishing with control</b><span>Publish, schedule and manage channels: everything stays in your control.</span></li>
+        <li class="amber"><b>2. Visibility over mystery</b><span>Audit logs show who did what, what changed and when.</span></li>
+        <li><b>3. Progress and governance</b><span>Real-time status and governance make async operations easy to trust.</span></li>
+        <li class="amber"><b>4. Safe exits</b><span>Confirm before destructive actions, because one wrong click shouldn’t hurt.</span></li>
+      </ol>
+    </section>
+
+    <!-- 08 -->
+    <section class="s band" id="impact" aria-labelledby="h-impact">
+      <div class="impact rvl">
+        <p class="kicker">Results</p>
+        <h2 id="h-impact">Overall impact &amp; findings</h2>
+        <ul class="found">
+          <li>Unified manual and automated workflows reduced repetitive merchandising work.</li>
+          <li>Rule builder kept collections updated automatically as the catalog evolved.</li>
+          <li>Preview, validation and progress tracking reduced errors during imports and exports.</li>
+          <li>Publishing controls, audit logs and confirmations built trust in every action.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="s band" aria-labelledby="h-learn">
+      <header class="s__head rvl">
+        <p class="kicker">Looking back</p>
+        <h2 id="h-learn">Challenges &amp; learnings</h2>
+      </header>
+      <div class="learn">
+        <article class="need rvl" style="--bg:var(--soft)"><p class="need__n">01</p><h3>Complex logic needs progressive disclosure</h3></article>
+        <article class="need rvl" style="--bg:var(--p6)"><p class="need__n">02</p><h3>System thinking mattered more than isolated screens</h3></article>
+        <article class="need rvl" style="--bg:var(--p4)"><p class="need__n">03</p><h3>Backend realities shaped several UI decisions</h3></article>
+        <article class="need rvl" style="--bg:var(--p2)"><p class="need__n">Next step</p><h3>Validate with task-based usability testing and measure time, errors and adoption</h3></article>
+      </div>
+    </section>
+
+    <div class="cs-close band thanks rvl">
+      <img src="cms/av-wave.webp" alt="" width="371" height="453" loading="lazy">
+      <h2>Thank you</h2>
+    </div>
+
+    <nav class="cs-next band" aria-label="More">
+      <a class="side-link" href="../#projects">‹ Return to homepage</a>
+      <a class="thumb" href="bewakoof.html" aria-label="Next case study: Bewakoof Flash Delivery"><img src="bewakoof/hero.webp?v=3" alt="" loading="lazy"></a>
+      <a class="side-link" href="bewakoof.html">Case study 05: Bewakoof Flash Delivery ›</a>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../content.js?v=bk6"></script>
+  <script src="../side.js?v=nn2"></script>
+  <script src="../footer.js?v=bf6"></script>
+  <script src="../case.js?v=nn1"></script>
+</body>
+</html>

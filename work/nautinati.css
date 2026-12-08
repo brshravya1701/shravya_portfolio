@@ -1,0 +1,95 @@
+/* =====================================================================
+ * NautiNati case study (on top of ../case.css)
+ * One spacing system for the whole page:
+ *   --sec  space above and below every section
+ *   --gut  space between the content and the two guide lines
+ *   --head space between a section's heading and what it shows
+ *   --gap  space between two columns
+ * ===================================================================== */
+.nn { --brand: #8a4a93; --ink2: #2b2150; --sec: 96px; --gut: 40px; --head: 48px; --gap: 24px; }
+.nn .cs-eyebrow i { background: var(--brand); }
+.nn .kicker { color: var(--brand); }
+
+/* a phone on a soft panel: the same size everywhere, so everything lines up */
+.nn .stage { display: flex; justify-content: center; padding: 32px 24px; border-radius: 16px; background: var(--bg, var(--p1)); }
+.nn .stage .phone { width: min(260px, 100%, max(224px, calc((100vh - 230px) * .45))); height: auto; }   /* a whole phone fits on a laptop screen */
+.nn .stage .phone video { height: auto; aspect-ratio: 9 / 20; }
+
+/* ---------- header ---------- */
+.nh { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center; padding: 64px var(--gut); }
+.nh h1 { margin-top: 20px; max-width: 11em; font-weight: 500; font-size: clamp(36px, 4vw, 58px); line-height: 1.04; letter-spacing: -.035em; color: var(--ink2); }
+.nh__sum { margin-top: 20px; max-width: 31em; font: 400 18px/1.6 var(--serif); color: #374151; }
+.nh .cs-facts { max-width: 33em; margin-top: 32px; padding-top: 24px; }
+.nh__wins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 33em; margin-top: 32px; }
+.nh__wins > div { padding: 18px 20px; border-radius: 14px; background: #f6eef8; }
+.nh__wins dt { font: 400 10px/1.3 'Geist Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #6f3578; }
+.nh__wins dd { margin-top: 10px; font-weight: 500; font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -.035em; color: var(--ink2); }
+.nh__wins .was { margin-top: 8px; font: 400 14px/1.4 var(--serif); letter-spacing: 0; color: #6b5b73; }
+.nh .shot figcaption { padding-top: 14px; text-align: center; }
+
+/* ---------- every section: heading, then what it shows ---------- */
+.s { padding: var(--sec) var(--gut); }
+.s__head { max-width: 760px; margin-bottom: var(--head); }
+.s__head h2, .impact h2 { margin-top: 12px; font-weight: 500; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.12; letter-spacing: -.025em; }
+.s__lead { max-width: 33em; margin-top: 16px; font: 400 18px/1.6 var(--serif); color: #4b5563; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.duo--next { margin-top: 56px; }
+.shot figcaption b { display: block; font-weight: 500; font-size: 18px; letter-spacing: -.01em; color: var(--ink); }
+.shot figcaption span { display: block; max-width: 28em; margin-top: 6px; font: 400 16px/1.55 var(--serif); color: #4b5563; }
+.shot figcaption:not(.lab) { padding: 20px 4px 0; }
+
+/* the two needs */
+.need { padding: 32px; border-radius: 16px; background: var(--bg, var(--p1)); display: flex; flex-direction: column; }
+.need__n { font: 400 10.5px 'Geist Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; }
+.need h3 { margin-top: 12px; font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -.015em; }
+.need h3 + p { margin: 12px 0 24px; font: 400 17px/1.6 var(--serif); color: #374151; }
+.need__did { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(31, 41, 55, .12); font: 400 16px/1.55 var(--serif); color: #374151; }
+.need__did b { display: block; margin-bottom: 6px; font: 400 10px 'Geist Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+.s__take { margin-top: var(--head); text-align: center; font-weight: 500; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.4; letter-spacing: .045em; text-transform: uppercase; }
+.s__take em { font-style: normal; color: #a3aab6; }
+
+/* the two pictures */
+.pic { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 24px; border-radius: 16px; background: var(--bg, var(--p1)); }
+.pic img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 12px; }
+
+/* wireframe beside the final screen */
+.pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.pairs figure > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border-radius: 16px; background: #f6f6f8; }
+.pairs img { display: block; width: 100%; height: auto; aspect-ratio: 360 / 800; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); }
+.pairs figcaption { margin-top: 14px; text-align: center; }
+
+/* ---------- results ---------- */
+.impact { padding: 56px 48px 40px; border-radius: 20px; background: var(--ink2); color: #fff; }
+.nn .impact .kicker { color: #e2bfea; }
+.impact__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 40px; }
+.impact__grid > div { padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .18); }
+.impact dt { font: 400 10.5px/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #c9c2e0; }
+.impact .to { margin-top: 14px; font-weight: 500; font-size: clamp(38px, 4.2vw, 58px); line-height: 1; letter-spacing: -.045em; }
+.impact .from { margin-top: 10px; font: 400 16px/1.4 var(--serif); color: #c9c2e0; }
+.impact .lift { display: inline-block; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: #e2bfea; color: var(--ink2); font: 500 11.5px 'Geist Mono', ui-monospace, monospace; letter-spacing: .06em; }
+.impact__note { max-width: 44em; margin-top: 40px; font: italic 400 15px/1.55 var(--serif); color: #b8b0d2; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1440px) { .nn { --gut: 32px; } }
+@media (max-width: 1000px) {
+  .nh { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .pairs { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin: 0 auto; gap: 32px; }
+}
+@media (max-width: 860px) {
+  .nn { --gut: 12px; }
+}
+@media (max-width: 760px) {
+  .nn { --sec: 64px; --head: 32px; --gap: 16px; }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .duo .shot + .shot { margin-top: 24px; }
+  .duo--next { margin-top: 40px; }
+  .nh { padding-top: 40px; padding-bottom: 56px; gap: 40px; }
+  .need { padding: 24px; }
+  .impact { padding: 36px 22px 28px; }
+  .impact__grid { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+}
+
+/* closing line */
+.nn .cs-close { padding: var(--sec) var(--gut); }
+.nn .cs-close .prose p { text-align: center; text-wrap: balance; }
+.nn .s__head h2, .nn .nh h1, .nn .impact h2 { text-wrap: balance; }

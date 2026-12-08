@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI search for TIGC · Case study · Shravya BR</title>
+  <meta name="description" content="Increasing AI search adoption across the TIGC shopping journey: +8.31% overall conversion and +12.43% cart CVR.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=nn1">
+  <link rel="stylesheet" href="../case.css?v=nn10">
+  <link rel="stylesheet" href="nautinati.css?v=nn5">
+  <link rel="stylesheet" href="tigc.css?v=tg3">
+  <link rel="stylesheet" href="../footer.css?v=bf5">
+</head>
+<!-- data-home: where the home page is, so the side menu and chat links work from here.
+     "nn" is the shared story layout (nautinati.css); "tg" adds the TIGC colours and blocks. -->
+<body class="nn tg" data-home="../">
+
+  <div class="ruler ruler--l" id="rulerL" aria-hidden="true"></div>
+  <div class="ruler ruler--r" id="rulerR" aria-hidden="true"></div>
+  <div class="guide guide--l" aria-hidden="true"></div>
+  <div class="guide guide--r" aria-hidden="true"></div>
+
+  <main class="cs" id="top">
+    <div class="cs-top">
+      <a href="../#projects"><span aria-hidden="true">←</span> Selected work</a>
+      <span><em class="no">Case study · 03</em><a class="alt" href="tigc-new.html">Structured layout</a></span>
+      <button type="button" class="cs-menu" id="menuBtn" aria-controls="side" aria-expanded="false">Menu <i></i></button>
+    </div>
+
+    <!-- ✏️ Header + quick overview -->
+    <header class="nh band">
+      <div>
+        <img class="tg-logo" src="tigc/logo.webp" alt="TIGC, The Indian Garage Co" width="221" height="77">
+        <p class="cs-eyebrow">AI + Search UX · 2026 <i aria-hidden="true"></i></p>
+        <h1>Increasing AI search adoption across the shopping journey</h1>
+        <p class="nh__sum">TIGC is a contemporary men’s fashion brand focused on everyday style.</p>
+        <p class="tg-read lab">4 mins read</p>
+        <dl class="cs-facts">
+          <div><dt>Status</dt><dd><span class="live">IN BETA</span></dd></div>
+          <div><dt>Industry</dt><dd>E-commerce</dd></div>
+          <div><dt>Goal</dt><dd>Increasing AI search adoption</dd></div>
+          <div><dt>AI tool used</dt><dd>Claude for prototype</dd></div>
+        </dl>
+        <dl class="nh__wins">
+          <div><dt>Overall conversion</dt><dd>+8.31%</dd></div>
+          <div><dt>Cart CV</dt><dd>+12.43%</dd></div>
+        </dl>
+      </div>
+      <figure class="shot">
+        <div class="stage" style="--bg:var(--p5)">
+          <span class="phone"><video muted loop playsinline preload="metadata" poster="tigc/home-poster.webp" aria-label="AI search on the TIGC home page, listing page and search page"><source src="tigc/preview.mp4" type="video/mp4"></video></span>
+        </div>
+        <figcaption class="lab">AI search across the journey</figcaption>
+      </figure>
+    </header>
+
+    <!-- Table of contents -->
+    <nav class="toc band" aria-label="Table of contents">
+      <ol>
+        <li><a href="#top"><b>01</b>Overview</a></li>
+        <li><a href="#why"><b>02</b>Why AI for TIGC</a></li>
+        <li><a href="#problem"><b>03</b>The problem</a></li>
+        <li><a href="#phase1"><b>04</b>Phase 1</a></li>
+        <li><a href="#challenge"><b>05</b>Design challenge</a></li>
+        <li><a href="#phase2"><b>06</b>Phase 2: solution</a></li>
+        <li><a href="#prototype"><b>07</b>Prototype with Claude</a></li>
+        <li><a href="#learning"><b>08</b>Challenges and learning</a></li>
+      </ol>
+    </nav>
+
+    <!-- 02 -->
+    <section class="s band" id="why" aria-labelledby="h-why">
+      <header class="s__head rvl">
+        <p class="kicker">Why AI for TIGC</p>
+        <h2 id="h-why">Making AI Search more discoverable across the TIGC shopping journey.</h2>
+      </header>
+      <div class="aiwhy">
+        <div class="aiwhy__say rvl">
+          <p><em>Our existing</em> keyword search wasn’t broken, it worked well for users who knew exactly what they wanted.</p>
+          <p>The gap was exploratory shopping.</p>
+        </div>
+        <div class="aiwhy__side rvl">
+          <div class="meter-card">
+            <p class="meter-card__top">High intent behaviour</p>
+            <p class="meter-card__big">1.5–3×</p>
+            <div class="bar"><span>Browse</span><i style="--w:50%"></i></div>
+            <div class="bar"><span>Search</span><i style="--w:100%"></i></div>
+            <p class="meter-card__note">Search users convert higher than users who only browse</p>
+          </div>
+          <img class="aiwhy__me" src="tigc/av-think.webp" alt="" width="181" height="290" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="s band" id="problem" aria-labelledby="h-problem">
+      <header class="s__head rvl">
+        <p class="kicker">The problem</p>
+        <h2 id="h-problem"><em>People knew what they want to wear. They just</em> didn’t know what to search for</h2>
+      </header>
+      <div class="trio">
+        <article class="think rvl" style="--bg:var(--p4)">
+          <h3>User thinks</h3>
+          <p class="think__say">“I need something for a weekend in Goa”</p>
+          <img src="tigc/il-goa.webp" alt="A deck chair under a palm tree" width="235" height="227" loading="lazy">
+        </article>
+        <article class="think rvl" style="--bg:var(--p3)">
+          <h3>Search expects</h3>
+          <p class="think__input" aria-label="A search box with Linen Shirts typed in"><span aria-hidden="true">←</span> Linen Shirts<i aria-hidden="true"></i><span aria-hidden="true">✕</span></p>
+          <img src="tigc/il-think.webp" alt="A shopper thinking, with a question mark" width="189" height="240" loading="lazy">
+        </article>
+        <article class="think rvl" style="--bg:var(--p5)">
+          <h3>But the intent is</h3>
+          <p class="think__say">“Show me something I can wear for that occasion”</p>
+          <img src="tigc/il-sweater.webp" alt="A sweater on a hanger" width="243" height="233" loading="lazy">
+        </article>
+      </div>
+      <p class="s__take rvl">People search in occasions, <em>not taxonomy</em></p>
+    </section>
+
+    <!-- 04 -->
+    <section class="s band" id="phase1" aria-labelledby="h-p1">
+      <header class="s__head rvl">
+        <p class="kicker">Phase 1</p>
+        <h2 id="h-p1"><em>What</em> search looked like</h2>
+        <p class="s__lead">Our goal in phase 1 was to move users from generic keywords to more intent driven searches using AI prompt suggestions.</p>
+      </header>
+      <div class="trio">
+        <figure class="shot rvl">
+          <div class="stage peek" style="--bg:var(--p7)"><span class="phone"><img src="tigc/p1-default.webp" alt="Search page with a plain keyword box" width="560" height="692" loading="lazy"></span></div>
+          <figcaption><b>Default</b><span>A plain keyword box: no guidance, no intent.</span></figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="stage peek" style="--bg:var(--p6)"><span class="phone"><img src="tigc/p1-ai.webp" alt="Search box with an AI sparkle over the T-shirts page" width="720" height="890" loading="lazy"></span></div>
+          <figcaption><b>Phase 1: AI search suggestions</b><span>AI suggestions helped users discover more specific ways to search.</span></figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="stage peek" style="--bg:var(--p7)"><span class="phone"><img src="tigc/p1-results.webp" alt="Results for “Blue polo t-shirt with zipper”" width="561" height="693" loading="lazy"></span></div>
+          <figcaption><b>Search results</b><span>Matches on keywords only: no styling context.</span></figcaption>
+        </figure>
+      </div>
+      <div class="signal rvl">
+        <div class="signal__card">
+          <p class="meter-card__top">Early signal</p>
+          <p class="signal__line">Users who used AI search converted</p>
+          <p class="meter-card__big">8.31% higher</p>
+        </div>
+        <p class="signal__but">But adoption was low….</p>
+      </div>
+    </section>
+
+    <!-- Insight -->
+    <section class="s band" aria-labelledby="h-gap">
+      <header class="s__head rvl">
+        <p class="kicker">Insight</p>
+        <h2 id="h-gap">The adoption gap</h2>
+        <p class="s__lead">Despite a positive conversion signal, very few users discovered or chose to use AI search.</p>
+      </header>
+      <div class="vs rvl">
+        <div class="vs__card vs__card--good"><p>AI search users</p><b>8.31%</b></div>
+        <span class="vs__mid" aria-label="versus">VS</span>
+        <div class="vs__card"><p>AI search adoption</p><b>Remained low</b></div>
+      </div>
+      <blockquote class="quote rvl">The problem wasn’t the quality of results. Users weren’t discovering or choosing to use AI search in the first place.</blockquote>
+    </section>
+
+    <!-- 05 -->
+    <section class="s band" id="challenge" aria-labelledby="h-hmw">
+      <header class="s__head s__head--wide rvl">
+        <p class="kicker">Design challenge</p>
+        <h2 id="h-hmw">How might we encourage users to naturally discover AI Search, without interrupting their shopping journey?</h2>
+      </header>
+      <ol class="steps steps--ask">
+        <li class="rvl"><b>01</b>Introduce intent-based AI prompts</li>
+        <li class="rvl"><b>02</b>Increase search discovery</li>
+        <li class="rvl"><b>03</b>Create contextual entry points</li>
+        <li class="rvl"><b>04</b>Position AI widget before attention drops</li>
+      </ol>
+    </section>
+
+    <section class="s band" aria-labelledby="h-system">
+      <header class="s__head rvl">
+        <p class="kicker">Design challenge</p>
+        <h2 id="h-system">AI search discovery system</h2>
+        <p class="s__lead">Instead of relying on a single search entry point, I introduced AI search progressively across the shopping journey, allowing users to discover it naturally based on context.</p>
+      </header>
+      <ol class="steps rvl">
+        <li><b>01</b>Homepage</li>
+        <li><b>02</b>Search input</li>
+        <li><b>03</b>PLP header reveal</li>
+        <li><b>04</b>PLP widget AI pills</li>
+        <li><b>05</b>Search page</li>
+        <li><b>06</b>AI suggestions</li>
+        <li><b>07</b>Search results</li>
+        <li><b>08</b>Purchase</li>
+      </ol>
+    </section>
+
+    <!-- 06 -->
+    <section class="s band" id="phase2" aria-labelledby="h-visible">
+      <header class="s__head rvl">
+        <p class="kicker">Phase 2</p>
+        <h2 id="h-visible">Visible from <em>step one</em></h2>
+        <p class="s__lead">Search promoted from a hidden icon to a first-class input visible from the very first interaction.</p>
+      </header>
+      <div class="duo">
+        <figure class="shot rvl">
+          <div class="stage" style="--bg:var(--p7)"><span class="phone"><img src="tigc/before.webp" alt="Before: the home page with no search bar" width="640" height="1350" loading="lazy"></span></div>
+          <figcaption><b>Before</b></figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="stage" style="--bg:var(--p5)"><span class="phone"><img src="tigc/after.webp" alt="After: a “Search with AI” bar at the top of the home page" width="640" height="1368" loading="lazy"></span></div>
+          <figcaption><b>After</b></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="s band" aria-labelledby="h-guides">
+      <header class="s__head rvl">
+        <p class="kicker">Phase 2</p>
+        <h2 id="h-guides"><em>A page</em> that guides</h2>
+        <p class="s__lead">Two starting points, one destination: collections for browsers, bestsellers for returning shoppers, AI pills for everyone.</p>
+      </header>
+      <div class="duo">
+        <figure class="shot rvl">
+          <div class="stage peek" style="--bg:var(--p4)"><span class="phone"><img src="tigc/guide-out.webp" alt="Search page when logged out: AI prompts and collections" width="720" height="1190" loading="lazy"></span></div>
+          <figcaption><b>Logged out</b><span>Collections &amp; categories guide discovery.</span></figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="stage peek" style="--bg:var(--p2)"><span class="phone"><img src="tigc/guide-in.webp" alt="Search page when logged in: AI prompts and products picked for the shopper" width="720" height="1190" loading="lazy"></span></div>
+          <figcaption><b>Logged in</b><span>Bestsellers from the last purchased category.</span></figcaption>
+        </figure>
+      </div>
+      <p class="s__take rvl">AI search pills <em>available for everyone</em></p>
+    </section>
+
+    <section class="s band" aria-labelledby="h-reveal">
+      <div class="flow">
+        <figure class="shot rvl">
+          <div class="stage" style="--bg:var(--p6)"><span class="phone"><video muted loop playsinline preload="none" poster="tigc/header-poster.webp" aria-label="The listing page header opening into a search bar that suggests “lazy weekend outfit”"><source src="tigc/header.mp4" type="video/mp4"></video></span></div>
+        </figure>
+        <div class="rvl">
+          <p class="kicker">Phase 2</p>
+          <h2 id="h-reveal"><em>The header</em> that reveals itself</h2>
+          <ul class="beh">
+            <li><b>Bar expands</b> after 4 seconds of continuous browsing</li>
+            <li><b>Suggests an intent</b> like ‘Lazy weekend outfit’</li>
+            <li><b>A tap opens Search</b>, already primed</li>
+            <li><b>Behaviour</b><span>Once per session.</span><span>Collapses after 2s.</span><span>Never interrupts an action.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="s band" aria-labelledby="h-feed">
+      <div class="flow flow--flip">
+        <figure class="shot rvl">
+          <div class="stage" style="--bg:var(--p1)"><span class="phone"><video class="feed" muted loop playsinline preload="none" poster="tigc/feed-poster.webp" aria-label="An AI widget in the product feed with scrolling suggestion pills"><source src="tigc/feed.mp4" type="video/mp4"></video></span></div>
+        </figure>
+        <div class="rvl">
+          <p class="kicker">Phase 2</p>
+          <h2 id="h-feed">Intent <em>in the feed</em></h2>
+          <ul class="beh">
+            <li><b>Appears in feed after</b> 14 products scrolled</li>
+            <li><b>Contextual pills:</b> up to 8 AI-generated suggestions</li>
+            <li><b>A tap opens Search</b>, already primed</li>
+            <li><b>Behaviour</b><span>Once per session.</span><span>Collapses after 2s.</span><span>Never interrupts an action.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="s band" aria-labelledby="h-impact">
+      <div class="impact rvl">
+        <p class="kicker">Phase 2</p>
+        <h2 id="h-impact">Impact &amp; Outcome</h2>
+        <p class="impact__lead">Improving discoverability, not redesigning Search itself, led to measurable improvements across the shopping funnel.</p>
+        <div class="ab">
+          <p class="ab__top"><span>Cart CVR</span><span>A/B test</span></p>
+          <p class="ab__big">+12.43%</p>
+          <div class="bar"><span>Control<b>17.23%</b></span><i style="--w:89%"></i></div>
+          <div class="bar"><span>Variant<b>19.37%</b></span><i style="--w:100%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s band" aria-labelledby="h-iter">
+      <header class="s__head rvl">
+        <p class="kicker">Iteration</p>
+        <h2 id="h-iter">Explored direction: <em>faster query formulation</em></h2>
+        <p class="s__lead">What if Search could help users complete their thought? If users are already searching, relevant suggestions can help them reach their desired results faster.</p>
+      </header>
+      <div class="trio">
+        <figure class="shot rvl">
+          <div class="stage peek" style="--bg:var(--p7)"><span class="phone"><img src="tigc/query-a.webp" alt="Typing “shirt” shows suggestions such as linen shirts and casual shirts" width="721" height="1436" loading="lazy"></span></div>
+        </figure>
+        <figure class="shot rvl">
+          <div class="stage peek" style="--bg:var(--p7)"><span class="phone"><img src="tigc/query-b.webp" alt="Another version of the suggestions for “shirt”" width="720" height="1434" loading="lazy"></span></div>
+        </figure>
+        <div class="path rvl">
+          <p class="path__lab">User intent</p>
+          <p class="path__big">“I want a shirt”</p>
+          <i aria-hidden="true">↓</i>
+          <p class="path__lab">Search suggestions</p>
+          <ul><li>Linen shirts</li><li>Casual shirts</li><li>Polo shirts</li></ul>
+          <i aria-hidden="true">↓</i>
+          <p class="path__big">Relevant results</p>
+        </div>
+      </div>
+      <div class="why-not rvl">
+        <h3>Why we didn’t take this forward</h3>
+        <p>The concept aligned with the goal of reducing the time to relevant results, but technical constraints limited our ability to implement this suggestion behaviour.</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="s band" id="prototype" aria-labelledby="h-proto">
+      <header class="s__head rvl">
+        <p class="kicker">Phase 2</p>
+        <h2 id="h-proto"><em>Prototyping</em> with Claude</h2>
+        <p class="s__lead">Rather than handing off static screens, I built an interactive prototype using Claude Code so the team could experience the flow, validate interactions, and discuss behaviour before development.</p>
+      </header>
+      <div class="proto rvl">
+        <img class="proto__screen" src="tigc/prototype.webp" alt="A Claude Code session building the search AI widget into the listing page" width="1700" height="1198" loading="lazy">
+        <img class="proto__me" src="tigc/av-present.webp" alt="" width="246" height="460" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="s band" id="learning" aria-labelledby="h-next">
+      <header class="s__head rvl">
+        <p class="kicker">Where this goes next</p>
+        <h2 id="h-next">The next opportunity is to bring AI deeper into product discovery</h2>
+      </header>
+      <div class="pdp rvl">
+        <p class="lab">Exploring AI on PDP</p>
+        <ul>
+          <li>Ask AI about fit</li>
+          <li>Similar looks</li>
+          <li>Complete the outfit</li>
+          <li>Compare products</li>
+          <li>Ask styling questions</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="s band" aria-labelledby="h-learn">
+      <header class="s__head rvl">
+        <p class="kicker">Challenges and learning</p>
+        <h2 id="h-learn">What this project taught me</h2>
+      </header>
+      <div class="trio">
+        <article class="need rvl" style="--bg:var(--p5)">
+          <p class="need__n">01</p>
+          <h3>Building AI is easier than driving adoption</h3>
+          <p>The real challenge wasn’t creating AI Search. It was helping users discover when and why to use it.</p>
+        </article>
+        <article class="need rvl" style="--bg:var(--p4)">
+          <p class="need__n">02</p>
+          <h3>Discovery works best in context</h3>
+          <p>Users don’t adopt new behaviours because they’re introduced to a feature. They adopt them when the feature appears at the right moment in their journey.</p>
+        </article>
+        <article class="need rvl" style="--bg:var(--p2)">
+          <p class="need__n">03</p>
+          <h3>AI should complement existing behaviour, not replace it</h3>
+          <p>Traditional Search and AI Search solve different problems, and the best experience lets users naturally choose the right one.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="cs-close band thanks rvl">
+      <img src="tigc/av-wave.webp" alt="" width="371" height="453" loading="lazy">
+      <h2>Thank you</h2>
+    </div>
+
+    <nav class="cs-next band" aria-label="More">
+      <a class="side-link" href="../#projects">‹ Return to homepage</a>
+      <a class="thumb" href="cms.html" aria-label="Next case study: CMS Collections"><img src="cms/hero.webp" alt="" loading="lazy"></a>
+      <a class="side-link" href="cms.html">Case study 04: CMS Collections ›</a>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../content.js?v=bk6"></script>
+  <script src="../side.js?v=nn2"></script>
+  <script src="../footer.js?v=bf6"></script>
+  <script src="../case.js?v=nn1"></script>
+</body>
+</html>

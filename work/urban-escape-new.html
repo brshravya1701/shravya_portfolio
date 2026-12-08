@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urban Escape · Case study · Shravya BR</title>
+  <meta name="description" content="A pixel-art Halloween chase on Urbano’s store: outrun the monster, pick your fit, and unlock 20% off. Designed and built in three days.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=nn1">
+  <link rel="stylesheet" href="../case.css?v=nn10">
+  <link rel="stylesheet" href="study.css?v=st1">
+  <link rel="stylesheet" href="../footer.css?v=bf5">
+</head>
+<!-- The structured layout of this case study. The original, longer page is urban-escape.html.
+     data-home: where the home page is, so the side menu and chat links work from here. -->
+<body class=" st st-ue" data-home="../">
+
+  <main class="cs" id="top">
+    <div class="cs-top">
+      <a href="../#projects"><span aria-hidden="true">←</span> Selected work</a>
+      <span><em class="no">Case study · 01</em><a class="alt" href="urban-escape.html">Original layout</a></span>
+      <button type="button" class="cs-menu" id="menuBtn" aria-controls="side" aria-expanded="false">Menu <i></i></button>
+    </div>
+
+    <div class="st-wrap">
+      <aside class="st-rail" aria-label="Contents">
+        <nav class="st-toc">
+          <h2>Contents</h2>
+          <ol><li><a href="#overview">Overview</a></li><li><a href="#strategy">Strategy</a></li><li><a href="#solutions">Solutions</a></li><li><a href="#process">Process</a></li><li><a href="#impact">Impact</a></li><li><a href="#play">Play</a></li><li><a href="#reflection">Reflection</a></li></ol>
+          <p class="st-toc__alt">Prefer the long story? <a href="urban-escape.html">Original layout</a></p>
+        </nav>
+      </aside>
+
+      <div class="st-main">
+        <header class="st-top">
+          <a class="st-back" href="../#projects"><span aria-hidden="true">←</span> Selected works</a>
+          <p class="st-kick">Urbano Fashion · Halloween 2026</p>
+          <h1 class="st-title">The Halloween sale you had to outrun a monster to get</h1>
+          <p class="st-sum">A pixel-art chase on Urbano’s store. Outrun the monster, pick your fit, and the 20% off code is yours. I designed and built it in three days.</p>
+          <div class="st-meta"><div><h3>My role</h3><ul><li>Game design</li><li>Characters and pixel art</li><li>Front-end</li></ul></div><div><h3>Team</h3><p>Just me, with PR reviews</p></div><div><h3>Duration</h3><p>3 days</p><p><a href="https://www.urbanofashion.com/pages/urban-escape" target="_blank" rel="noopener">Live on urbanofashion.com ↗</a></p></div></div>
+          <div class="st-hero rvl" style="--bg:#14172e"><div><span class="phone"><video muted loop playsinline preload="metadata" poster="urban-escape/run-poster.webp" aria-label="The whole flow, from the gate to the collection"><source src="urban-escape/run.mp4" type="video/mp4"></video></span><p class="st-hero__cap" style="color:#b9bdd6">The whole flow, from the gate to the collection</p></div></div>
+        </header>
+
+    <section class="st-sec" id="overview" aria-labelledby="h-overview">
+      <div class="st-bar" aria-hidden="true"></div>
+      <div class="st-head rvl">
+        <div><p class="st-label">Overview</p><h2 id="h-overview">The Halloween sale you had to outrun a monster to get</h2></div>
+        <div class="st-lead"><p>A pixel-art chase on Urbano’s store. Outrun the monster, pick your fit, and the 20% off code is yours. I designed and built it in three days.</p><p>A Halloween sale. One offer: 20% off. And one question: how do you make people want it? Banners always do the job: people glance, scroll, and forget.</p></div>
+      </div><div class="st-stats rvl" style="--n:3"><div class="st-stat"><b>2,341</b><span>Landing page sessions</span></div><div class="st-stat"><b>232</b><span>Copied the 20% code</span><em>9.9% copy rate</em></div><div class="st-stat"><b>31</b><span>Orders</span><em>₹57,650 gross sales</em></div></div><p class="st-quote rvl">A banner would have done the job. <em>So instead of showing the discount, we hid it at the end of a chase.</em></p><div class="st-lead rvl" style="margin-top:28px"><p>The Urbano Man walks through a cemetery gate. Something purple wakes up behind him. He runs, and you help. Four obstacles, a pit, and a house with the lights on. Make it there, and the 20% is yours.</p></div>
+    </section>
+
+    <section class="st-sec" id="strategy" aria-labelledby="h-strategy">
+      <div class="st-bar" aria-hidden="true"></div>
+      <div class="st-head rvl">
+        <div><p class="st-label">Strategy</p><h2 id="h-strategy">How many times can someone play?</h2></div>
+        <div class="st-lead"><p>The hardest question: one rule had to protect the discount without getting in the way of the fun.</p></div>
+      </div><ul class="st-cards"><li class="st-card "><i class="ic" data-ic="key"></i><h3>Option A: ask them to log in</h3><p>One game per account, properly enforced. But a login wall before the fun starts.</p></li><li class="st-card "><i class="ic" data-ic="clock"></i><h3>Option B: lives refill every 24 hours</h3><p>Familiar from mobile games. Needs something that remembers people across days.</p></li><li class="st-card "><i class="ic" data-ic="check"></i><h3>Shipped: one game per tab, three lives</h3><p>No login, no server, fair enough. A new tab starts fresh, and that’s okay.</p></li></ul><div class="st-lead rvl" style="margin-top:40px;max-width:44em"><p>My first instinct was to ask people to log in, so each person gets one game. Clean rules, but it puts a form in front of a Halloween game.</p><p>Then, lives that come back every 24 hours, like mobile games. Familiar, but it needs accounts or tracking, and it’s built to bring people back, not to let them finish.</p><p>Both protected the discount. Neither served the goal, which was simply for people to finish the game. <b>So we shipped the lightest rule that still felt fair.</b></p></div><h3 class="st-sub rvl">The decision: one game per tab</h3><p class="st-sub__p rvl">The game remembers itself in session storage: kept through a refresh, gone when the tab closes. Nothing leaves the browser. No cookie, no account, no server.</p><pre class="st-code rvl">// what this tab remembers
+mrun-session = { lives: 2, status: "playing" }</pre><ul class="st-pills rvl"><li>idle · not in a run</li><li>playing · under way</li><li>out · no lives left</li><li>won · reached the house</li></ul><p class="st-sub__p rvl" style="margin-top:20px">Four statuses were enough. Once a tab is out or won, the landing page says so instead of letting you in again, and a winner sees their code again.</p><div class="st-pair"><figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p3)"><span class="phone"><img src="urban-escape/won-locked.webp" width="600" height="1298" alt="The landing page for a tab that already won" loading="lazy"></span></div><figcaption class="st-cap"><b>Won</b> a winner sees their code again</figcaption></figure><figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p1)"><span class="phone"><img src="urban-escape/out-locked.webp" width="600" height="1298" alt="The landing page for a tab that is out of lives" loading="lazy"></span></div><figcaption class="st-cap"><b>Out</b> the landing page says so</figcaption></figure></div>
+    </section>
+
+    <section class="st-sec" id="solutions" aria-labelledby="h-solutions">
+      <div class="st-bar" aria-hidden="true"></div>
+      <div class="st-head rvl">
+        <div><p class="st-label">Solutions</p><h2 id="h-solutions">One run, seven screens, each with a question behind it</h2></div>
+        <div class="st-lead"><p>Here’s one run, from the gate to the collection. Every screen on the way had a question behind it.</p></div>
+      </div>
+      <article class="st-out">
+        <div class="rvl"><span class="st-label">Step 1 of 7</span><h3>The way in</h3></div>
+        <div class="st-ps rvl">
+          <div class="st-prob"><h4><i class="st-ic" data-ic="cross"></i>Problem</h4><p>A sale page has to make the offer obvious before anyone commits to playing.</p></div>
+          <div class="st-sol"><h4><i class="st-ic" data-ic="ok"></i>Solution</h4><p>No login, no form, no rules page. The offer is the first thing you read, so you know why you’re playing before you start.</p></div>
+        </div>
+        <figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p7)"><span class="phone"><video muted loop playsinline preload="none" poster="urban-escape/st-arrive-poster.webp" aria-label="The landing page: a cemetery gate under a full moon, one line and one button"><source src="urban-escape/st-arrive.mp4" type="video/mp4"></video></span></div><figcaption class="st-cap"><b>The landing page</b></figcaption></figure>
+      </article>
+      <article class="st-out">
+        <div class="rvl"><span class="st-label">Step 2 of 7</span><h3>He talks</h3></div>
+        <div class="st-ps rvl">
+          <div class="st-prob"><h4><i class="st-ic" data-ic="cross"></i>Problem</h4><p>The game needs to teach its one control without a tutorial screen.</p></div>
+          <div class="st-sol"><h4><i class="st-ic" data-ic="ok"></i>Solution</h4><p>Three short lines teach the only control there is: tap to jump. They type out like an old arcade, and you can skip them. The character does the explaining.</p></div>
+        </div>
+        <figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p7)"><span class="phone"><video muted loop playsinline preload="none" poster="urban-escape/st-talk-poster.webp" aria-label="The Urbano Man talks as the monster wakes"><source src="urban-escape/st-talk.mp4" type="video/mp4"></video></span></div><figcaption class="st-cap"><b>Three lines, then go</b></figcaption></figure>
+      </article>
+      <article class="st-out">
+        <div class="rvl"><span class="st-label">Step 3 of 7</span><h3>The run</h3></div>
+        <div class="st-ps rvl">
+          <div class="st-prob"><h4><i class="st-ic" data-ic="cross"></i>Problem</h4><p>The goal was for people to finish, not to fail.</p></div>
+          <div class="st-sol"><h4><i class="st-ic" data-ic="ok"></i>Solution</h4><p>The game is on your side: a late tap still gets him up and over, an early tap is a short hop (tap again), and a miss costs one of three lives.</p></div>
+        </div>
+        <figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p7)"><span class="phone"><video muted loop playsinline preload="none" poster="urban-escape/st-run-poster.webp" aria-label="Tap to jump over mossy stones and an iron fence, with three hearts at the top"><source src="urban-escape/st-run.mp4" type="video/mp4"></video></span></div><figcaption class="st-cap"><b>Tap, leap, perfect jump</b></figcaption></figure>
+      </article>
+      <article class="st-out">
+        <div class="rvl"><span class="st-label">Step 4 of 7</span><h3>Too close</h3></div>
+        <div class="st-ps rvl">
+          <div class="st-prob"><h4><i class="st-ic" data-ic="cross"></i>Problem</h4><p>The product had to appear in the game without feeling like an ad.</p></div>
+          <div class="st-sol"><h4><i class="st-ic" data-ic="ok"></i>Solution</h4><p>The stumble at the fence is a story beat and never costs a life. You pick Slim, Regular or Loose, he changes and runs faster. All three work the same, so nobody picks the wrong one.</p></div>
+        </div>
+        <figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p7)"><span class="phone"><video muted loop playsinline preload="none" poster="urban-escape/st-fit-poster.webp" aria-label="Choosing slim, regular or loose jeans so the hero runs faster"><source src="urban-escape/st-fit.mp4" type="video/mp4"></video></span></div><figcaption class="st-cap"><b>Pick a fit, run faster</b></figcaption></figure>
+      </article>
+      <article class="st-out">
+        <div class="rvl"><span class="st-label">Step 5 of 7</span><h3>When it goes wrong</h3></div>
+        <div class="st-ps rvl">
+          <div class="st-prob"><h4><i class="st-ic" data-ic="cross"></i>Problem</h4><p>Every screen came with a “what if”.</p></div>
+          <div class="st-sol"><h4><i class="st-ic" data-ic="ok"></i>Solution</h4><p>A refresh mid-run counts as a lost life. Going back and returning keeps your lives, or that your game is done. If the browser blocks storage, the game keeps its memory in the page and never breaks.</p></div>
+        </div>
+        <figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p7)"><span class="phone"><video muted loop playsinline preload="none" poster="urban-escape/ch-states-poster.webp" aria-label="A heart breaks, the night wins, and the page remembers: no tries left"><source src="urban-escape/ch-states.mp4" type="video/mp4"></video></span></div><figcaption class="st-cap"><b>A life lost · out of lives · no tries left</b></figcaption></figure>
+      </article>
+      <article class="st-out">
+        <div class="rvl"><span class="st-label">Step 6 of 7</span><h3>The way out</h3></div>
+        <div class="st-ps rvl">
+          <div class="st-prob"><h4><i class="st-ic" data-ic="cross"></i>Problem</h4><p>The reward is the only screen that sells, so it has to do one thing well.</p></div>
+          <div class="st-sol"><h4><i class="st-ic" data-ic="ok"></i>Solution</h4><p>The code, big, with copy right next to it. And the house is the brand: the safe place at the end of the night.</p></div>
+        </div>
+        <figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p7)"><span class="phone"><video muted loop playsinline preload="none" poster="urban-escape/st-out-poster.webp" aria-label="Leaping the pit, the monster falls in, the Urbano house lights up and the code appears"><source src="urban-escape/st-out.mp4" type="video/mp4"></video></span></div><figcaption class="st-cap"><b>The pit · the house · the code</b></figcaption></figure>
+      </article>
+      <article class="st-out">
+        <div class="rvl"><span class="st-label">Step 7 of 7</span><h3>The collection</h3></div>
+        <div class="st-ps rvl">
+          <div class="st-prob"><h4><i class="st-ic" data-ic="cross"></i>Problem</h4><p>The game had to end where shopping starts.</p></div>
+          <div class="st-sol"><h4><i class="st-ic" data-ic="ok"></i>Solution</h4><p>Shop Urbano goes straight to the collection, in a new tab, with the code already copied, so the game is still there when you come back. Of the 232 sessions that copied the code, 31 ended in an order.</p></div>
+        </div>
+        <figure class="st-fig rvl"><div class="st-panel " style="--bg:var(--p7)"><span class="phone"><video muted loop playsinline preload="none" poster="urban-escape/st-shop-poster.webp" aria-label="Opening the Urbano collection with the code already copied"><source src="urban-escape/st-shop.mp4" type="video/mp4"></video></span></div><figcaption class="st-cap"><b>Shop Urbano, code in hand</b></figcaption></figure>
+      </article>
+    </section>
+
+    <section class="st-sec" id="process" aria-labelledby="h-process">
+      <div class="st-bar" aria-hidden="true"></div>
+      <div class="st-head rvl">
+        <div><p class="st-label">Process</p><h2 id="h-process">Three days, end to end</h2></div>
+        <div class="st-lead"><p>I did all of it: the story, the characters, the pixel art, the game logic and the store page. The team reviewed it through pull requests.</p><p>What made three days possible was writing the game down as states first. Then each one only had to do its own job, and the edge cases weren’t surprises: a refresh or a return visit is just another way into a state the game already knows.</p></div>
+      </div><div class="st-ba rvl" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><h3>The way in</h3><p class="st-sub__p" style="font-size:15px">Landing → Gate → Monster → Dialogue</p><h3 style="margin-top:20px">The run</h3><p class="st-sub__p" style="font-size:15px">Chase → Too close: pick a fit → Fit upgraded → The pit</p></div><div><h3>The way out</h3><p class="st-sub__p" style="font-size:15px">Monster falls → Urbano house → 20% off → Shop</p><h3 style="margin-top:20px">When it goes wrong</h3><p class="st-sub__p" style="font-size:15px">Life lost → Back to the chase · No lives left → Out</p></div></div><figure class="st-fig rvl"><div class="st-panel st-panel--tall" style="--bg:var(--p1)"><img class="fit" src="urban-escape/game-over.webp" width="600" height="1298" alt="The game over screen" loading="lazy"></div><figcaption class="st-cap"><b>Game over</b> one of the states the game had to know</figcaption></figure>
+    </section>
+
+    <section class="st-sec" id="impact" aria-labelledby="h-impact">
+      <div class="st-bar" aria-hidden="true"></div>
+      <div class="st-head rvl">
+        <div><p class="st-label">Impact</p><h2 id="h-impact">The results</h2></div>
+        <div class="st-lead"><p>About one in ten sessions made it out alive and copied the code. Of those, 13% went on to place an order.</p></div>
+      </div><div class="st-stats rvl" style="--n:3"><div class="st-stat"><b>₹57,650</b><span>Gross sales from orders that came through the game</span></div><div class="st-stat"><b>₹44,164</b><span>Net sales</span></div><div class="st-stat"><b>₹1,860</b><span>Average order (gross)</span></div></div><ul class="st-rows rvl"><li><b>Played through and copied the code</b><span>9.9% · 232 of 2,341 sessions</span></li><li><b>Placed an order, of those who copied</b><span>13.4% · 31 of 232 code copies</span></li><li><b>Visit to order, overall</b><span>1.3% · 31 of 2,341 sessions</span></li></ul><p class="st-quote rvl">Not bad for a game made in three days, <em>with no login and no ads, on a page people could have scrolled past.</em></p>
+    </section>
+
+    <section class="st-sec" id="play" aria-labelledby="h-play">
+      <div class="st-bar" aria-hidden="true"></div>
+      <div class="st-head rvl">
+        <div><p class="st-label">Play</p><h2 id="h-play">Outrun the monster</h2></div>
+        <div class="st-lead"><p>This is the real game, running right here, with the same rules as the store: three lives, one game per tab.</p></div>
+      </div><div class="st-panel st-panel--game rvl" style="--bg:#14172e"><span class="phone"><iframe id="playFrame" title="Urban Escape, playable" src="urban-escape/play/index.html" loading="lazy" allow="clipboard-write"></iframe></span></div><div class="st-btns rvl"><button type="button" class="btn btn--orange" id="playReset">Reset my game</button><a class="btn btn--line" href="urban-escape/play/index.html" target="_blank" rel="noopener">Open full screen ↗</a></div><p class="st-cap" style="text-align:left">Out of lives? “Reset my game” gives this tab a fresh one.</p><ul class="st-notes rvl" style="--n:3"><li><b>Tap / Space</b><span>Jump the obstacles, and the pit</span></li><li><b>Pick a fit</b><span>When he stumbles, choose the jeans that save him</span></li><li><b>Reach</b><span>The house with the lights on</span></li></ul>
+    </section>
+
+    <section class="st-sec" id="reflection" aria-labelledby="h-reflection">
+      <div class="st-bar" aria-hidden="true"></div>
+      <div class="st-head rvl">
+        <div><p class="st-label">Reflection</p><h2 id="h-reflection">Thinking in states</h2></div>
+        <div class="st-lead"><p>That habit is the part I’m taking into every project after this one.</p></div>
+      </div><h3 class="st-sub rvl">Not perfect, on purpose</h3><p class="st-sub__p rvl">Three days meant choosing what not to do. Some of what I left out was a choice.</p><ul class="st-rows rvl"><li><b>A new tab is a new game</b><span>A loophole we accepted, so nobody had to log in.</span></li><li><b>No sound</b><span>The game is silent. A chase this short could use a little music.</span></li><li><b>No view of drop-offs</b><span>We can’t see where people give up. That’s the first thing I’d add.</span></li></ul><p class="st-quote rvl">Building a game taught me to think like the code. <em>Not “what does this screen look like?” but “what state is the player in, and how did they get here?”</em></p>
+    </section>
+
+        <a class="st-next rvl" href="nautinati-new.html" aria-label="Next project: NautiNati redesign">
+          <img src="nautinati/home-poster.webp" alt="" loading="lazy">
+          <div><small>Next project</small><b>NautiNati redesign</b></div>
+          <i aria-hidden="true">→</i>
+        </a>
+        <a class="st-home" href="../#projects">‹ Return to homepage</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../content.js?v=bk6"></script>
+  <script src="../side.js?v=nn2"></script>
+  <script src="../footer.js?v=bf6"></script>
+  <script src="../case.js?v=nn1"></script>
+  <script src="study.js?v=st1"></script>
+</body>
+</html>

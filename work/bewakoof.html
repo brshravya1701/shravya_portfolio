@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bewakoof Flash Delivery · Case study · Shravya BR</title>
+  <meta name="description" content="Designing location access and 2-hour Flash Delivery for Bewakoof: how shoppers find it, set it up and trust it, from the home page to checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=nn1">
+  <link rel="stylesheet" href="../case.css?v=nn10">
+  <link rel="stylesheet" href="nautinati.css?v=nn5">
+  <link rel="stylesheet" href="bewakoof.css?v=bk20">
+  <link rel="stylesheet" href="../footer.css?v=bf5">
+</head>
+<!-- data-home: where the home page is, so the side menu and chat links work from here.
+     "nn" is the shared story layout (nautinati.css); "bw" adds Bewakoof's yellow and its blocks. -->
+<body class="nn bw" data-home="../">
+
+  <div class="ruler ruler--l" id="rulerL" aria-hidden="true"></div>
+  <div class="ruler ruler--r" id="rulerR" aria-hidden="true"></div>
+  <div class="guide guide--l" aria-hidden="true"></div>
+  <div class="guide guide--r" aria-hidden="true"></div>
+
+  <main class="cs" id="top">
+    <div class="cs-top">
+      <a href="../#projects"><span aria-hidden="true">←</span> Selected work</a>
+      <span><em class="no">Case study · 05</em><a class="alt" href="bewakoof-new.html">Structured layout</a></span>
+      <button type="button" class="cs-menu" id="menuBtn" aria-controls="side" aria-expanded="false">Menu <i></i></button>
+    </div>
+
+    <!-- ✏️ Header + quick overview -->
+    <header class="nh band">
+      <div>
+        <p class="cs-eyebrow">Native app · Web app <i aria-hidden="true"></i></p>
+        <h1>Bewakoof Flash Delivery</h1>
+        <p class="nh__sum">Turning location selection into a trust-building 2-hour delivery experience.</p>
+        <p class="bw-about">Shoppers want their clothes fast. I designed how Bewakoof asks for a location and shows 2-hour delivery, from the home page all the way to checkout and orders.</p>
+        <dl class="cs-facts">
+          <div><dt>Platform</dt><dd>Native app and web app</dd></div>
+          <div><dt>Industry</dt><dd>Fashion e-commerce</dd></div>
+          <div><dt>Goal</dt><dd>Make 2-hour delivery easy to find and trust</dd></div>
+          <div><dt>Project</dt><dd>Location access + Flash Delivery</dd></div>
+        </dl>
+        <dl class="nh__wins">
+          <div><dt>Orders from fast delivery</dt><dd>47.35%</dd></div>
+          <div><dt>Next-day (NDD)</dt><dd>~35.00%</dd></div>
+          <div><dt>Same-day (SDD)</dt><dd>~10.99%</dd></div>
+        </dl>
+      </div>
+      <figure class="shot">
+        <div class="flow flow--solo" data-flow style="--bg:var(--yellow)" role="group" aria-label="The Flash Delivery intro, then home, listing, product and cart, each showing 2-hour delivery">
+          <div class="fph"><div class="fscr"><video class="fs is-on" src="bewakoof/hero-intro.mp4" poster="bewakoof/hero-intro-poster.webp" muted playsinline preload="auto" aria-label="Flash Delivery intro"></video><i class="tap" aria-hidden="true"></i></div></div>
+          <ol class="flow__steps">
+          <li><button type="button" class="fstep" data-vid="bewakoof/hero-intro.mp4" data-fx="fade"><b>1</b><span><strong>Intro</strong></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x1-home.webp" data-fx="fade" data-tap="50 55"><b>2</b><span><strong>Home</strong></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x4-plp-filter.webp" data-fx="push" data-tap="28 62"><b>3</b><span><strong>Listing</strong></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x5-pdp.webp" data-fx="push" data-tap="50 95"><b>4</b><span><strong>Product</strong></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x6-cart.webp" data-fx="push"><b>5</b><span><strong>Cart</strong></span></button></li>
+          </ol>
+          <button type="button" class="flow__pp" aria-pressed="false" aria-label="Pause the flow"><i></i></button>
+        </div>
+        <figcaption class="lab">The intro, then home, listing, product and cart: one 2-hour promise</figcaption>
+      </figure>
+    </header>
+
+    <!-- Table of contents -->
+    <nav class="toc band" aria-label="Table of contents">
+      <ol>
+        <li><a href="#top"><b>01</b>Overview</a></li>
+        <li><a href="#brand"><b>02</b>The brand and goals</a></li>
+        <li><a href="#then"><b>03</b>Then vs now</a></li>
+        <li><a href="#ux"><b>04</b>UX points and constraints</a></li>
+        <li><a href="#design"><b>05</b>Final design</a></li>
+        <li><a href="#screens"><b>06</b>Across the app</a></li>
+        <li><a href="#impact"><b>07</b>Impact and challenges</a></li>
+        <li><a href="#learn"><b>08</b>Learnings</a></li>
+      </ol>
+    </nav>
+
+    <!-- 02 -->
+    <section class="s band" id="brand" aria-labelledby="h-brand">
+      <header class="s__head rvl">
+        <p class="kicker">The brand</p>
+        <h2 id="h-brand">What is Bewakoof, and what are we trying to do?</h2>
+      </header>
+      <div class="brand rvl">
+        <img class="brand__logo" src="bewakoof/logo.webp" alt="Bewakoof logo" width="240" height="240" loading="lazy">
+        <div class="brand__say">
+          <p>Bewakoof is all about bold, funky streetstyle made for <em>Gen-Z</em> 😉</p>
+          <p>Everyone wants everything ASAP these days… so are we 👀</p>
+          <p>Introducing Bewakoof’s <em>2-hour delivery</em> ⚡</p>
+        </div>
+      </div>
+      <ol class="path rvl" aria-label="The shopping journey">
+        <li>Browse</li><li>Select</li><li>Order</li><li>Wait…</li>
+      </ol>
+    </section>
+
+    <section class="s band" aria-labelledby="h-goals">
+      <header class="s__head rvl">
+        <p class="kicker">Goals</p>
+        <h2 id="h-goals">What this design had to do</h2>
+        <p class="s__lead">Make fast delivery feel consistent across the whole journey, with easy navigation and clear touch points. 😉</p>
+      </header>
+      <ul class="goals rvl">
+        <li><span aria-hidden="true">👍🏾</span>Find delivery availability easily</li>
+        <li><span aria-hidden="true">📍</span>Set location without friction</li>
+        <li><span aria-hidden="true">⚡</span>Trust the 2-hour promise</li>
+        <li><span aria-hidden="true">🛍️</span>Complete checkout confidently</li>
+        <li><span aria-hidden="true">🤔</span>Reduce delivery-related confusion</li>
+      </ul>
+    </section>
+
+    <!-- 03 -->
+    <section class="s band" id="then" aria-labelledby="h-then">
+      <header class="s__head rvl">
+        <p class="kicker">User expectations</p>
+        <h2 id="h-then">Then vs now</h2>
+        <p class="s__lead">The same three moments, with and without fast delivery.</p>
+      </header>
+      <div class="tn rvl" style="--bg:var(--stone)">
+        <h3 class="tn__title">Then 😅</h3>
+        <ol>
+          <li>
+            <div class="art"><img src="bewakoof/card-browse.webp" alt="A shopper browsing a catalogue on a tablet" width="700" height="700" loading="lazy"></div>
+            <b>Browsing</b><span>Scrolling through endless options, and wondering when it will be delivered 😭</span>
+          </li>
+          <li>
+            <div class="art"><img src="bewakoof/card-cart.webp" alt="A shopper holding a phone, with a cart icon" width="700" height="700" loading="lazy"></div>
+            <b>Select and add to cart</b><span>Finally picked it… but still debating if it’s worth the wait 🥲</span>
+          </li>
+          <li>
+            <div class="art art--wait" role="img" aria-label="A card that says still waiting, with a skull"><em>Still waiting<u>.</u><u>.</u><u>.</u></em><i aria-hidden="true">☠️</i></div>
+            <b>Waiting my whole life</b><span>Refreshing the tracking page every 10 minutes, knowing it will still take days 💀</span>
+          </li>
+        </ol>
+      </div>
+      <div class="tn tn--now rvl" style="--bg:var(--soft)">
+        <h3 class="tn__title">Now 🔥</h3>
+        <ol>
+          <li>
+            <div class="art"><img src="bewakoof/card-browse.webp" alt="A shopper browsing a catalogue on a tablet" width="700" height="700" loading="lazy"></div>
+            <b>Browsing</b><span>Scrolling through products with bright 2-hour delivery tags 💣</span>
+          </li>
+          <li>
+            <div class="art"><img src="bewakoof/card-cart.webp" alt="A shopper holding a phone, with a cart icon" width="700" height="700" loading="lazy"></div>
+            <b>Select and add to cart</b><span>Picked it… and it’s clear what time it will reach me 🤟🏻</span>
+          </li>
+          <li>
+            <div class="art art--arrive"><img src="bewakoof/card-arrive.webp" alt="A relaxed shopper with headphones and coins, and a note saying arriving at your doorstep" width="700" height="700" loading="lazy"></div>
+            <b>I want it, I got it!</b><span>Got it in just 2 hours. That’s all I need… this is life ❤️</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="s band" id="ux" aria-labelledby="h-ux">
+      <header class="s__head rvl">
+        <p class="kicker">UX points</p>
+        <h2 id="h-ux">What I kept in mind while designing</h2>
+      </header>
+      <ul class="ux rvl">
+        <li style="--bg:var(--soft)"><span aria-hidden="true">🔢</span><h3>Denying permission should not stop the journey</h3><p>If someone denies GPS, they need a pincode fallback.</p></li>
+        <li style="--bg:var(--stone)"><span aria-hidden="true">📍</span><h3>A pincode is not always enough</h3><p>One pincode can have mixed 2-hour serviceability.</p></li>
+        <li style="--bg:var(--soft)"><span aria-hidden="true">⚡</span><h3>Returning users need fewer steps</h3><p>Use the saved address and reduce repeated input.</p></li>
+        <li style="--bg:var(--stone)"><span aria-hidden="true">🚪</span><h3>Checkout needs precision</h3><p>Fast delivery depends on the exact doorstep location.</p></li>
+      </ul>
+      <p class="s__take rvl">GPS denied <em>≠</em> journey denied</p>
+    </section>
+
+    <section class="s band" aria-labelledby="h-cons">
+      <header class="s__head rvl">
+        <p class="kicker">Constraints</p>
+        <h2 id="h-cons">But wait… fast delivery comes with constraints 😬</h2>
+        <p class="s__lead">2-hour delivery sounds simple. But it depends on location, inventory, product availability and delivery accuracy, so I had to design around these real-world limits.</p>
+      </header>
+      <ul class="cons rvl">
+        <li><b>Not every location is serviceable</b><span>2-hour delivery may work only in selected urban areas.</span></li>
+        <li><b>A pincode alone may not be enough</b><span>Some pincodes only have partial delivery coverage.</span></li>
+        <li><b>Eligibility can change by product or size</b><span>Not every item may be available for fast delivery.</span></li>
+        <li><b>Users may deny GPS</b><span>So manual pincode entry was needed as a fallback.</span></li>
+        <li><b>Some users live in apartments or gated communities</b><span>Flash Delivery had to be visible, but not overwhelming.</span></li>
+      </ul>
+    </section>
+
+    <!-- 05 -->
+    <section class="s band" id="design" aria-labelledby="h-d1">
+      <header class="s__head rvl">
+        <p class="kicker">Final design · Flow 1</p>
+        <h2 id="h-d1">New user, GPS denied</h2>
+        <p class="s__lead"><b class="ins">Insight:</b> if users deny GPS, the flow still helps them find Flash Delivery through a pincode.</p>
+      </header>
+      <figure class="shot reel flowfig rvl">
+        <div class="flow" data-flow style="--bg:var(--butter)" role="group" aria-label="A new user opens the home page, sees the system location prompt, then a bottom sheet, then enters a pincode">
+          <div class="fph"><div class="fscr"><img class="fs is-on" src="bewakoof/s-n1-default.webp" alt="Easy to find" width="720" height="1600" loading="lazy"><i class="tap" aria-hidden="true"></i></div></div>
+          <ol class="flow__steps">
+          <li><button type="button" class="fstep" data-img="bewakoof/s-n1-default.webp" data-fx="fade" data-tap="30 19"><b>1</b><span><strong>Easy to find</strong><em>Location access sits right on the home page, so nobody has to hunt for it. 📍</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-n2-permission.webp" data-fx="pop" data-tap="51 83.5"><b>2</b><span><strong>A clear system prompt</strong><em>I used the system permission modal, so the request feels familiar and safe.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-n3-sheet.webp" data-fx="up" data-tap="50 70.5"><b>3</b><span><strong>A bottom sheet</strong><em>It opens over the page, so users stay where they were.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-n4-pincode.webp" data-fx="fade"><b>4</b><span><strong>Pincode as a fallback</strong><em>If GPS is denied, typing a pincode still shows Flash Delivery.</em></span></button></li>
+          </ol>
+          <button type="button" class="flow__pp" aria-pressed="false" aria-label="Pause the flow"><i></i></button>
+        </div>
+        <figcaption class="lab">Home → Location prompt → Bottom sheet → Pincode</figcaption>
+      </figure>
+    </section>
+
+    <section class="s band" aria-labelledby="h-strip">
+      <header class="s__head rvl">
+        <p class="kicker">UI decision</p>
+        <h2 id="h-strip">The Flash Delivery strip ✨</h2>
+      </header>
+      <div class="duo pair">
+        <figure class="shot rvl">
+          <div class="flow flow--still" style="--bg:var(--stone)">
+            <div class="fph"><div class="fscr"><img class="fs is-on" src="bewakoof/s-strip-before.webp" alt="The Bewakoof home page without the delivery strip" width="720" height="1600" loading="lazy"></div></div>
+          </div>
+          <figcaption class="lab">Before: the home page</figcaption>
+        </figure>
+        <figure class="shot rvl">
+          <div class="flow flow--still" data-vplay style="--bg:var(--yellow)">
+            <div class="fph"><div class="fscr">
+              <video class="fs is-on" src="bewakoof/strip-anim.mp4" poster="bewakoof/s-strip-before.webp" muted playsinline preload="metadata" aria-label="The Flash Delivery strip slides in under the header and shows the Flash Delivery logo"></video>
+              <img class="fs fs--end" src="bewakoof/s-x1-home.webp" alt="After the first time: the strip reads Get select styles in 2 hrs, Delivering to 560004" width="720" height="1600" loading="lazy">
+            </div></div>
+            <button type="button" class="vreplay" aria-label="Replay the strip animation"><i aria-hidden="true"></i>Replay</button>
+          </div>
+          <figcaption class="lab">After: the strip slides in once, then just the pincode</figcaption>
+        </figure>
+      </div>
+      <ol class="quad quad--3 rvl">
+        <li><b>1. It stands out</b><span>The black strip with yellow highlights makes the 2-hour message clear.</span></li>
+        <li class="amber"><b>2. It shows the pincode</b><span>The pincode sits beside it, to show that Flash Delivery depends on where you are.</span></li>
+        <li><b>3. It animates once</b><span>The animation plays only the first time. After that, just the location and status change.</span></li>
+      </ol>
+    </section>
+
+    <section class="s band" aria-labelledby="h-d2">
+      <header class="s__head rvl">
+        <p class="kicker">Final design · Flow 2</p>
+        <h2 id="h-d2">Returning user, GPS allowed</h2>
+        <p class="s__lead"><b class="ins">Insight:</b> a returning user shouldn’t repeat unnecessary steps.</p>
+      </header>
+      <figure class="shot reel flowfig rvl">
+        <div class="flow" data-flow style="--bg:var(--mint)" role="group" aria-label="A returning user sees a saved address on the home page, allows location, and the 2-hour strip appears">
+          <div class="fph"><div class="fscr"><img class="fs is-on" src="bewakoof/s-r1-default.webp" alt="Saved address first" width="720" height="1600" loading="lazy"><i class="tap" aria-hidden="true"></i></div></div>
+          <ol class="flow__steps">
+          <li><button type="button" class="fstep" data-img="bewakoof/s-r1-default.webp" data-fx="fade" data-tap="30 20"><b>1</b><span><strong>Saved address first</strong><em>It shows the saved address upfront, so users don’t start again.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-r2-permission.webp" data-fx="pop" data-tap="51 77"><b>2</b><span><strong>GPS resolves silently</strong><em>Once allowed, the location is found without any extra step.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-r3-result.webp" data-fx="fade"><b>3</b><span><strong>2-hour option, right away</strong><em>The strip shows up as soon as the location is eligible.</em></span></button></li>
+          </ol>
+          <button type="button" class="flow__pp" aria-pressed="false" aria-label="Pause the flow"><i></i></button>
+        </div>
+        <figcaption class="lab">Saved address → Location prompt → 2-hour strip</figcaption>
+      </figure>
+    </section>
+
+    <section class="s band" aria-labelledby="h-d3">
+      <header class="s__head rvl">
+        <p class="kicker">Final design · Flow 3</p>
+        <h2 id="h-d3">The checkout gate</h2>
+        <p class="s__lead"><b class="ins">Insight:</b> checkout needs precision, because fast delivery depends on the exact doorstep location.</p>
+      </header>
+      <figure class="shot reel flowfig rvl">
+        <div class="flow" data-flow style="--bg:var(--peach)" role="group" aria-label="From the cart, the user picks a delivery location, allows access and confirms a pin on the map">
+          <div class="fph"><div class="fscr"><img class="fs is-on" src="bewakoof/s-c1-cart.webp" alt="The cart keeps the promise" width="720" height="1600" loading="lazy"><i class="tap" aria-hidden="true"></i></div></div>
+          <ol class="flow__steps">
+          <li><button type="button" class="fstep" data-img="bewakoof/s-c1-cart.webp" data-fx="fade" data-tap="80 13.5"><b>1</b><span><strong>The cart keeps the promise</strong><em>The strip and the pincode stay at the top, and each item says “Get it in 2 hrs”.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-c2-sheet.webp" data-fx="up" data-tap="48 47.5"><b>2</b><span><strong>Choose where to deliver</strong><em>Use the current location, or pick a saved address.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-c3-permission.webp" data-fx="pop" data-tap="50 81"><b>3</b><span><strong>Allow access</strong><em>If the user allows location, we move straight to the map.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-c4-map.webp" data-fx="push"><b>4</b><span><strong>Confirm the pin</strong><em>“Move the pin to your exact location” gets the doorstep right.</em></span></button></li>
+          </ol>
+          <button type="button" class="flow__pp" aria-pressed="false" aria-label="Pause the flow"><i></i></button>
+        </div>
+        <figcaption class="lab">Cart → Choose location → Allow access → Confirm pin</figcaption>
+      </figure>
+      <figure class="shot reel flowfig rvl reel--next">
+        <div class="flow" data-flow style="--bg:var(--lilac)" role="group" aria-label="The map pin, the add more address details form and the save address button">
+          <div class="fph"><div class="fscr"><img class="fs is-on" src="bewakoof/s-k1-map.webp" alt="Check the pin" width="720" height="1600" loading="lazy"><i class="tap" aria-hidden="true"></i></div></div>
+          <ol class="flow__steps">
+          <li><button type="button" class="fstep" data-img="bewakoof/s-k1-map.webp" data-fx="fade" data-tap="50 94.5"><b>1</b><span><strong>Check the pin</strong><em>If the pin is far from the current location, a short note says so (“2 km away”).</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-k2-details.webp" data-fx="up" data-tap="50 38"><b>2</b><span><strong>Add the details</strong><em>Name, flat or building, landmark and mobile number, all in one short form.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-k3-save.webp" data-fx="fade"><b>3</b><span><strong>Save it for next time</strong><em>Save the address as Home, Office or Other, so a returning user won’t type it again.</em></span></button></li>
+          </ol>
+          <button type="button" class="flow__pp" aria-pressed="false" aria-label="Pause the flow"><i></i></button>
+        </div>
+        <figcaption class="lab">Pin on the map → Address details → Save address</figcaption>
+      </figure>
+    </section>
+
+    <!-- 06 -->
+    <section class="s band" id="screens" aria-labelledby="h-screens">
+      <header class="s__head rvl">
+        <p class="kicker">Across the app</p>
+        <h2 id="h-screens">Flash Delivery across screens</h2>
+        <p class="s__lead">The 2-hour message doesn’t stop at the home page. It follows the shopper through the whole journey.</p>
+      </header>
+      <figure class="shot reel flowfig rvl">
+        <div class="flow" data-flow style="--bg:var(--sky)" role="group" aria-label="Home, an intro modal, the listing page, the filtered listing, the product page, cart, orders and payments">
+          <div class="fph"><div class="fscr"><img class="fs is-on" src="bewakoof/s-x1-home.webp" alt="Home" width="720" height="1600" loading="lazy"><i class="tap" aria-hidden="true"></i></div></div>
+          <ol class="flow__steps">
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x1-home.webp" data-fx="fade" data-tap="50 55"><b>1</b><span><strong>Home</strong><em>The black strip sits right under the header.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x2-plp.webp" data-fx="push" data-tap="35 84.6"><b>2</b><span><strong>A short intro</strong><em>A small “Flash Delivery” note explains what 2 hours means, then gets out of the way.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x3-plp-modal.webp" data-fx="fade" data-tap="43 50"><b>3</b><span><strong>Listing</strong><em>The strip and a “2 hrs delivery” filter keep the promise in view.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x4-plp-filter.webp" data-fx="fade" data-tap="28 62"><b>4</b><span><strong>Filtered</strong><em>The black strip carries over to the listing.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x5-pdp.webp" data-fx="push" data-tap="50 95"><b>5</b><span><strong>Product</strong><em>“Get this product within 2 hrs” sits right under the photo, close to the price.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x6-cart.webp" data-fx="push"><b>6</b><span><strong>Cart</strong><em>“Get it in 2 hrs” tags carry on in the cart.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x7-orders.webp" data-fx="push"><b>7</b><span><strong>Orders</strong><em>“Arriving in 2 hrs” shows on the order status.</em></span></button></li>
+          <li><button type="button" class="fstep" data-img="bewakoof/s-x8-payments.webp" data-fx="push"><b>8</b><span><strong>Payments</strong><em>“Get it in 2 hrs” stays beside the items, all the way to payment.</em></span></button></li>
+          </ol>
+          <button type="button" class="flow__pp" aria-pressed="false" aria-label="Pause the flow"><i></i></button>
+        </div>
+        <figcaption class="lab">Home → Listing → Product → Cart → Orders → Payments</figcaption>
+      </figure>
+    </section>
+
+    <!-- 07 -->
+    <section class="s band" id="impact" aria-labelledby="h-impact">
+      <div class="impact rvl">
+        <p class="kicker">Results</p>
+        <h2 id="h-impact">Overall business impact</h2>
+        <div class="impact__top">
+          <p class="to">47.35%</p>
+          <p class="from">of all orders were driven by fast delivery</p>
+        </div>
+        <dl class="impact__grid">
+          <div><dt>Next-day delivery (NDD)</dt><dd><span class="to">~35.00%</span><i aria-hidden="true">↗</i></dd></div>
+          <div><dt>Same-day delivery (SDD)</dt><dd><span class="to">~10.99%</span><i aria-hidden="true">↗</i></dd></div>
+          <div><dt>Dark store orders</dt><dd><span class="to">~1.36%</span><i aria-hidden="true">↗</i></dd></div>
+        </dl>
+        <ul class="found">
+          <li>Users who saw the 2-hour delivery message <b>converted ~20% higher</b>.</li>
+          <li>Users with a filled pincode had <b>~3.3% higher PLP-to-PDP movement</b>.</li>
+          <li class="flat">Toggle usage was only <b>0.2%</b>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="s band" aria-labelledby="h-chal">
+      <header class="s__head rvl">
+        <p class="kicker">Challenges</p>
+        <h2 id="h-chal">What made it hard</h2>
+      </header>
+      <ul class="chal rvl">
+        <li><b>Flash Delivery wasn’t available everywhere</b><span>Not every area could get 2-hour delivery, so the experience had to adapt smartly.</span></li>
+        <li><b>A pincode alone wasn’t enough</b><span>The same pincode could have different delivery speeds. We needed street-level accuracy.</span></li>
+        <li><b>Users might deny location access</b><span>If GPS is denied, the flow still needs a smooth backup plan.</span></li>
+        <li><b>Too much info can overwhelm users</b><span>The product page was already packed, so Flash Delivery had to feel visible, not noisy.</span></li>
+        <li><b>Mixed delivery timings caused confusion</b><span>Some products came in 2 hours and others didn’t, so clear messaging became super important.</span></li>
+      </ul>
+    </section>
+
+    <!-- 08 -->
+    <section class="s band" id="learn" aria-labelledby="h-learn">
+      <header class="s__head rvl">
+        <p class="kicker">Looking back</p>
+        <h2 id="h-learn">Learnings to carry forward</h2>
+      </header>
+      <div class="learn">
+        <article class="need rvl" style="--bg:var(--soft)"><span class="need__icon" aria-hidden="true">🛞</span><h3>Fast delivery is not just a badge ⚡</h3><p>It needs inventory, eligibility and trust to feel real.</p></article>
+        <article class="need rvl" style="--bg:var(--stone)"><span class="need__icon" aria-hidden="true">🙏</span><h3>Good UX balances users and business 🚀</h3><p>Help users shop faster while increasing Flash Delivery adoption.</p></article>
+        <article class="need rvl" style="--bg:var(--soft)"><span class="need__icon" aria-hidden="true">🏄🏻‍♂️</span><h3>Small UI decisions reduce confusion 🧠</h3><p>Badges, tooltips and microcopy guide users better.</p></article>
+      </div>
+    </section>
+
+    <div class="cs-close band thanks rvl">
+      <img src="bewakoof/av-wave.webp" alt="" width="340" height="415" loading="lazy">
+      <h2>Thank you</h2>
+    </div>
+
+    <nav class="cs-next band" aria-label="More">
+      <a class="side-link" href="../#projects">‹ Return to homepage</a>
+      <a class="thumb" href="urban-escape.html" aria-label="Next case study: Urban Escape"><img src="urban-escape/hero.webp" alt="" loading="lazy"></a>
+      <a class="side-link" href="urban-escape.html">Case study 01: Urban Escape ›</a>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../content.js?v=bk6"></script>
+  <script src="../side.js?v=nn2"></script>
+  <script src="../footer.js?v=bf6"></script>
+  <script src="../case.js?v=nn1"></script>
+  <script src="flow.js?v=bk2"></script>
+</body>
+</html>
