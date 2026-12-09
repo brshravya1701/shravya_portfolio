@@ -5,13 +5,13 @@
  */
 window.SITE = {
   name: "Shravya BR",
-  role: "Product designer",
-  email: "hello@example.com", // ✏️ your real email (used by the side menu and the chat)
+  role: "Senior product designer",
+  email: "brshravya170@gmail.com", // used by the side menu, the chat and the "Leave a note" letter
 
   hero: {
-    lead: "I design how",
-    words: ["apps", "forms", "checkouts", "dashboards"], // the word that types and deletes itself
-    tail: "feel",
+    lead: "Turning",
+    words: ["empathy", "curiosity", "psychology"], // the word that types and deletes itself
+    tail: "into",
     // The full-width landscape under the intro: your pictures, redrawn as mosaic cells
     // (see landscapes/README.md). Every one is the same size. They move, react to the pointer,
     // and switch on a click or every sceneSeconds. `title` shows under the strip.
@@ -25,13 +25,30 @@ window.SITE = {
       { art: "twilight", title: "Twilight pond" },
     ],
     sceneSeconds: 1.8, // how long each picture stays before the next one fades in
-    muted: "when people are in a hurry.",
+    muted: "experiences.",
     // <b> = company names (dark), <em> = key phrases (medium weight)
     intro:
-      "I'm a <em>product designer</em> at <b>TMRW</b>, where I spend my days making <em>messy flows feel simple</em>. " +
-      "Previously at <b>Company B</b> and <b>Studio C</b>, I've explored everything from <em>consumer apps</em> to design systems. " +
-      "I have a soft spot for <em>edge cases</em>, and for asking “but why?” one more time.",
-    tldr: "Product designer. A few years in. Obsessed with edge cases and the word “why”.",
+      "<em>Senior product designer</em> based in <b>Bengaluru</b>, with <em>4 years</em> at <b>Aditya Birla Fashion &amp; Retail Ltd.</b> " +
+      "and an <em>MSc in Psychology</em>, bringing together design, curiosity, and an understanding of people.",
+    tldr:
+      "At <b>TMRW</b> I design <em>conversion-focused experiences</em> for fashion e-commerce brands. " +
+      "<b>Urbano</b>: 15.1K+ installs, 5.2K+ orders, ₹1.03 Cr+ gross sales.",
+  },
+
+  // The strip under the hero: logos of the brands you have worked with, drifting past. Hover pauses it.
+  // ✏️ Put a logo in v2/brands/ and add a line. `h` is its height in px at desktop (the width follows).
+  brands: {
+    show: true,
+    label: "Brands I've worked with",
+    items: [
+      { name: "Wrogn", src: "brands/wrogn.svg", h: 34 },
+      { name: "Urbano", src: "brands/urbano.jpg", h: 46 },
+      { name: "TMRW", src: "brands/tmrw.png", h: 30 },
+      { name: "Freehand", src: "brands/freehand.svg", h: 34 },
+      { name: "Bewakoof", src: "brands/bewakoof.svg", h: 17 },
+      { name: "Nautinati", src: "brands/nautinati.png", h: 34 },
+      { name: "The Indian Garage Co", src: "brands/tigc.png", h: 40 },
+    ],
   },
 
   // Step 2 (next): the project cards. For now the section's header shows under the landscape.
@@ -40,6 +57,10 @@ window.SITE = {
     range: "2024 — 2026",
     title: "Selected work",
     sub: "A few things I've designed, shipped, and learned from.",
+    // layout: "index" = a short list of projects, with the one you point at shown beside it (on touch screens it opens like an accordion)
+    //         "stack" = every project as a full card, one under the other (the first version)
+    //         "rails" = big media cards with corner marks; on wide screens an Index (left) and a Spec panel (right) follow the project in view
+    layout: "rails",
     // Each project is a card under Selected work. href = its case study page.
     projects: [
       {
@@ -111,8 +132,8 @@ window.SITE = {
         href: "work/bewakoof.html",
         subtitle: "2-hour delivery, easy to find and easy to trust.",
         teaser: "Shoppers want it fast, but only if they can tell it will really arrive. So location and delivery time follow them from the home page to checkout.",
-        video: "work/bewakoof/preview.mp4?v=3", poster: "work/bewakoof/preview-poster.webp?v=3",
-        wide: true, ratio: "1200 / 760", accent: "#7b6845", media: "#f7e7a9",   // wide: shown in a landscape frame; media: panel colour
+        video: "work/bewakoof/card.mp4", poster: "work/bewakoof/card-poster.jpg",
+        ratio: "360 / 800", accent: "#7b6845",
         glance: [
           { value: "47.35%", label: "Orders from fast delivery", at: 0 },
           { value: "~20%", label: "Higher conversion", at: 0 },
@@ -126,7 +147,7 @@ window.SITE = {
   // The side menu (left on wide screens, a drawer from "Menu" on smaller ones).
   // soon: true shows "Coming in the next step" instead of following the link.
   side: {
-    blurb: "I design how apps feel when people are in a hurry, and I sweat the small edge cases.",
+    blurb: "Senior product designer in Bengaluru, turning empathy into experiences.",
     sections: [
       { label: "Work", href: "#projects" },
       { label: "Arcade", href: "#arcade" },
@@ -135,7 +156,7 @@ window.SITE = {
       { label: "About me", href: "about.html" },
     ],
     links: [
-      { label: "Email", href: "mailto:hello@example.com" },
+      { label: "Email", href: "mailto:brshravya170@gmail.com" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/shravya-b-r-6a71111b8/" },
       { label: "GitHub", href: "#", soon: true },
       { label: "Resume", href: "https://drive.google.com/file/d/1ZKq3P_CyOAfsxQD7jiPj6kjBXzTaLkD3/view" },
@@ -154,15 +175,15 @@ window.SITE = {
     chips: ["What does Shravya do?", "What should I look at first?", "How can I reach Shravya?"],
     replies: [
       { keys: ["hi", "hello", "hey", "yo"], a: "Hello! What would you like to know about Shravya?" },
-      { keys: ["do", "does", "who", "role", "job", "designer", "about", "background"], a: "Shravya is a product designer at Company A, making messy flows feel simple. Before that: Company B and Studio C, from consumer apps to design systems." },
+      { keys: ["do", "does", "who", "role", "job", "designer", "about", "background"], a: "Shravya is a senior product designer based in Bengaluru, with 4 years at Aditya Birla Fashion & Retail Ltd. (TMRW) and an MSc in Psychology. The work: conversion-focused experiences for fashion e-commerce brands." },
       { keys: ["first", "look", "start", "best", "show", "favourite", "favorite"], a: "Start with [Urban Escape](#projects), a Halloween game that sold clothes. Then NautiNati, a store redesign for kids' fashion, TIGC, where AI search got much easier to find, CMS Collections, a 0 to 1 internal tool, and Bewakoof, where 2-hour delivery had to be easy to trust." },
       { keys: ["work", "project", "projects", "case", "portfolio"], a: "There are five case studies in [Selected work](#projects): Urban Escape (a game for Urbano), the NautiNati store redesign, AI search for TIGC, CMS Collections and Bewakoof Flash Delivery." },
-      { keys: ["reach", "contact", "email", "mail", "talk", "connect", "message"], a: "Email is quickest: [hello@example.com](mailto:hello@example.com). Shravya usually replies within a day." },
-      { keys: ["looking", "open", "available", "hire", "hiring", "opportunity", "job"], a: "Shravya is open to product design roles where the details matter. Say hello by [email](mailto:hello@example.com)." },
+      { keys: ["reach", "contact", "email", "mail", "talk", "connect", "message"], a: "Email is quickest: [brshravya170@gmail.com](mailto:brshravya170@gmail.com). Shravya usually replies within a day." },
+      { keys: ["looking", "open", "available", "hire", "hiring", "opportunity", "job"], a: "Shravya is open to product design roles where the details matter. Say hello by [email](mailto:brshravya170@gmail.com)." },
       { keys: ["tool", "tools", "figma", "code", "skills", "stack"], a: "Figma for design, a bit of code for prototypes (like this site), and lots of sticky notes." },
       { keys: ["thanks", "thank", "bye", "cool", "nice"], a: "Anytime! I'll be walking around in the menu if you need me." },
     ],
-    fallback: "I'm only a small ant, so I don't know that one yet. You can ask Shravya directly: [hello@example.com](mailto:hello@example.com).",
+    fallback: "I'm only a small ant, so I don't know that one yet. You can ask Shravya directly: [brshravya170@gmail.com](mailto:brshravya170@gmail.com).",
     endpoint: "",
   },
 
@@ -184,7 +205,7 @@ window.SITE = {
   // ✏️ Add your photos to a folder (say v2/photos) and set each `src` (e.g. "photos/scooter.jpg") and `caption`.
   // Until a `src` is set, a little pixel picture fills the frame. `year` is optional. Four photos per era look best.
   polaroids: {
-    show: true, // ✏️ false = hide the section and its menu link
+    show: false, // ✏️ false = hide the section and its menu link (hidden on request, 2026-12-10)
     eyebrow: "Polaroids",
     meta: "Drag along the line",
     title: "A few polaroids",

@@ -3,7 +3,7 @@
  * Same look as the lake landscape on the home page: a grid of small square cells with a thin gap,
  * everything moves in whole cells. footer.js adds it to every page and draws the meadow on a canvas.
  * ===================================================================== */
-.mf { position: relative; z-index: 3; margin-top: clamp(150px, 22vh, 240px); }
+.mf { position: relative; z-index: 3; margin-top: clamp(80px, 11vh, 110px); }
 .mf__in { width: var(--col, min(752px, calc(100vw - 48px))); margin: 0 auto; text-align: center; }
 .mf__lab { display: flex; align-items: center; justify-content: center; gap: 10px; font: 400 10px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8b93a1; }
 .mf__lab i { width: 6px; height: 6px; background: var(--ink, #1f2937); }
@@ -41,7 +41,7 @@
 @keyframes mf-up { 0% { opacity: 0; transform: translate(-50%, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -30px); } }
 
 @media (max-width: 640px) {
-  .mf { margin-top: 120px; }
+  .mf { margin-top: 80px; }
   .mf--ruled .mf__field { margin-left: 12px; margin-right: 12px; }
   .mf__field { height: 280px; margin-top: 52px; }
 }

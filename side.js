@@ -22,7 +22,7 @@
     document.body.insertAdjacentHTML('afterbegin', `
   <aside class="side" id="side" aria-label="Menu">
     <button type="button" class="side__close" id="sideClose" aria-label="Close menu"><span></span></button>
-    <a class="side__logo" href="${HOME || '#top'}" aria-label="Home"><i></i><i></i><i></i><i></i></a>
+    <a class="side__logo" href="${HOME || '#top'}" aria-label="Home"><img src="${HOME}about/avatar.jpg" width="52" height="52" alt=""></a>
     <h2 class="side__name" id="sideName"></h2>
     <p class="side__role" id="sideRole"></p>
     <p class="side__blurb" id="sideBlurb"></p>

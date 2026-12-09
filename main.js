@@ -32,34 +32,160 @@
           '<span class="proj__tags">' + (p.tags || []).map((t) => '<span>' + esc(t) + '</span>').join('') + '</span>' +
           '<span class="proj__more">' + (p.href ? 'Read the case study' : 'Coming soon') + ' <span aria-hidden="true">→</span></span>' +
         '</span></a>';
+    // a desktop product (wide) in the stacked layout gets its four numbers in a strip along the bottom of the card
+    const strip = (p) => !!p.wide && S.work.layout === 'stack';
+    const glance = (p, extra) => (p.glance ? '<dl class="feat__glance' + (extra ? ' ' + extra : '') + '">' + p.glance.map((x) => '<div class="fs" data-at="' + (+x.at || 0) + '"><dt>' + esc(x.label) + '</dt><dd>' + esc(x.value) + '</dd></div>').join('') + '</dl>' : '');
     const feature = (p, i) =>
-      '<article class="feat' + (p.wide ? ' feat--wide' : '') + '" style="' + (p.accent ? '--acc:' + esc(p.accent) + ';' : '') + (p.media ? '--media:' + esc(p.media) + ';' : '') + (p.ratio ? '--ratio:' + esc(p.ratio) : '') + '">' +
+      '<article class="feat' + (p.wide ? ' feat--wide' : '') + (strip(p) ? ' feat--strip' : '') + '" style="' + (p.accent ? '--acc:' + esc(p.accent) + ';' : '') + (p.media ? '--media:' + esc(p.media) + ';' : '') + (p.ratio ? '--ratio:' + esc(p.ratio) : '') + '">' +
         '<div class="feat__media"><span class="feat__frame"><video muted loop playsinline preload="metadata"' + (p.poster ? ' poster="' + esc(p.poster) + '"' : '') +
           ' aria-label="' + esc(p.title) + ', preview video"><source src="' + esc(p.video) + '" type="video/mp4"></video></span>' +
           '<p class="feat__time" aria-hidden="true">0:00</p></div>' +
+        // the strip card splits its text in two: title on the left, teaser and button on the right
         '<div class="feat__body">' +
+          (strip(p) ? '<div class="fc__head">' : '') +
           '<p class="fc__kicker">Case study · ' + two(i + 1) + ' · ' + [p.client, p.year].filter(Boolean).map(esc).join(' · ') + '</p>' +
           '<h3 class="fc__title">' + esc(p.title) + '</h3>' +
           (p.subtitle ? '<p class="fc__sub">' + esc(p.subtitle) + '</p>' : '') +
+          (strip(p) ? '</div><div class="fc__side">' : '') +
           (p.teaser ? '<p class="fc__teaser">' + esc(p.teaser) + '</p>' : '') +
           // the numbers light up as the video reaches their moment (at, in seconds)
-          (p.glance ? '<dl class="feat__glance">' + p.glance.map((x) => '<div class="fs" data-at="' + (+x.at || 0) + '"><dt>' + esc(x.label) + '</dt><dd>' + esc(x.value) + '</dd></div>').join('') + '</dl>' : '') +
+          (strip(p) ? '' : glance(p)) +
           // this link covers the whole card, so a click anywhere opens the case study
           '<a class="fc__cta" href="' + esc(p.href || '#') + '"' + (p.href ? '' : ' data-soon') + '>' + (p.href ? 'Read the case study' : 'Coming soon') + ' <span aria-hidden="true">→</span></a>' +
+          (strip(p) ? '</div>' : '') +
         '</div>' +
+        (strip(p) ? glance(p) : '') +
       '</article>';
+    // one line per project, for the index layout (the list on the left)
+    const row = (p, i) =>
+      '<a class="idx__row" href="' + esc(p.href || '#') + '"' + (p.href ? '' : ' data-soon') + ' style="--n:' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '>' +
+        '<span class="idx__no">' + two(i + 1) + '</span>' +
+        '<span class="idx__t">' + esc(p.title) + '</span>' +
+        '<span class="idx__m">' + [p.client, p.year].filter(Boolean).map(esc).join(' · ') + '</span>' +
+        '<span class="idx__k">' + esc(p.kind || '') + '</span>' +
+        '<span class="idx__arr" aria-hidden="true">→</span></a>';
+    /* the rails layout: a big media panel with corner marks, the story under it. On wide screens an Index (left)
+       and a Spec panel (right) sit in the margins and follow the project you are looking at. */
+    const tint = (p) => esc(p.accent || '#4e80d8');
+    const pj = (p, i) =>
+      '<article class="pj' + (p.wide ? ' pj--wide' : '') + '" style="--acc:' + tint(p) + ';--ratio:' + esc(p.ratio || '360 / 800') + '">' +
+        '<div class="pj__media"><span class="pj__marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+          '<div class="pj__stage">' + (p.video
+            ? '<span class="' + (p.wide ? 'pj__screen' : 'pj__phone') + '"><video muted loop playsinline preload="metadata"' + (p.poster ? ' poster="' + esc(p.poster) + '"' : '') +
+              ' aria-label="' + esc(p.title) + ', preview video"><source src="' + esc(p.video) + '" type="video/mp4"></video></span>'
+            : '<span class="pj__soon">Coming soon</span>') + '</div>' +
+          '<p class="pj__time" aria-hidden="true">0:00</p><span class="pj__open" aria-hidden="true">Open case study →</span></div>' +
+        '<div class="pj__cap">' +
+          '<p class="pj__kick"><i></i><b>N°' + two(i + 1) + '</b> ' + [p.client, p.year, p.kind].filter(Boolean).map(esc).join(' · ') + '</p>' +
+          '<div class="pj__txt"><div><h3 class="pj__title"><a class="pj__a" href="' + esc(p.href || '#') + '"' + (p.href ? '' : ' data-soon') + '>' + esc(p.title) + '</a></h3>' +
+            (p.subtitle ? '<p class="pj__sub">' + esc(p.subtitle) + '</p>' : '') + '</div>' +
+            (p.teaser ? '<p class="pj__teaser">' + esc(p.teaser) + '</p>' : '') + '</div>' +
+        '</div>' +
+        glance(p, 'pj__stats') +   // shown when there is no room for the Spec panel
+      '</article>';
+    const railIndex = (ps) =>
+      '<aside class="rail rail--l" aria-label="Project index"><div class="rail__in">' +
+        '<div class="rail__lab"><span>Index</span><span class="rail__ct">01 / ' + two(ps.length) + '</span></div>' +
+        '<ol class="ridx"><span class="ridx__hl" aria-hidden="true"></span>' + ps.map((p, i) =>
+          '<li><button type="button" data-i="' + i + '" style="--c:' + tint(p) + '"><i></i><span>N°' + two(i + 1) + '</span><span>' + esc(p.title) + '</span></button></li>').join('') + '</ol>' +
+        '<div class="rail__prog" aria-hidden="true"><i></i></div>' +
+      '</div></aside>';
+    const railSpec = (ps) =>
+      '<aside class="rail rail--r" aria-label="Project facts"><div class="rail__in">' +
+        '<div class="rail__lab"><span>Spec</span><span>As shipped</span></div>' + ps.map((p, i) => {
+          const rows = [['Client', p.client], ['Year', p.year], ['Type', p.kind]].filter((r) => r[1]).concat((p.glance || []).map((x) => [x.label, x.value]));
+          return '<div class="spec' + (i === 0 ? ' is-on' : '') + '" style="--c:' + tint(p) + '"><p class="spec__head"><i></i>N°' + two(i + 1) + ' · ' + esc(p.title) + '</p><dl>' +
+            rows.map((r, k) => '<div style="--k:' + k + '"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl></div>';
+        }).join('') +
+      '</div></aside>';
     const list = $('projectList');
     if (list) {
-      list.innerHTML = (S.work.projects || []).map((p, i) => (p.video ? feature(p, i) : card(p, i))).join('');
+      const projects = S.work.projects || [], layout = S.work.layout || 'stack', index = layout === 'index', rails = layout === 'rails';
+      if (rails) {
+        list.classList.add('projects--rails');
+        list.innerHTML = railIndex(projects) + projects.map((p, i) => (p.video ? pj(p, i) : card(p, i))).join('') + railSpec(projects);
+      } else if (index) {
+        list.classList.add('projects--index');
+        list.style.setProperty('--cnt', projects.length);
+        list.innerHTML = projects.map((p, i) => row(p, i) + (p.video ? feature(p, i) : card(p, i))).join('');
+      } else list.innerHTML = projects.map((p, i) => (p.video ? feature(p, i) : card(p, i))).join('');
       // featured videos play only while on screen, and their numbers light up as the video reaches them
-      list.querySelectorAll('.feat').forEach((f) => {
-        const v = f.querySelector('video'), stats = f.querySelectorAll('.fs'), time = f.querySelector('.feat__time');
+      list.querySelectorAll('.feat, .pj').forEach((f) => {
+        const v = f.querySelector('video'), stats = f.querySelectorAll('.fs'), time = f.querySelector('.feat__time, .pj__time');
+        if (!v) return;
         const mmss = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
         const paint = () => { stats.forEach((el) => el.classList.toggle('on', v.currentTime >= +el.dataset.at)); time.textContent = mmss(v.currentTime) + (v.duration ? ' / ' + mmss(v.duration) : ''); };
         v.addEventListener('timeupdate', paint); v.addEventListener('loadedmetadata', paint); paint();
         if (reduce) { v.controls = true; return; }
-        new IntersectionObserver((es) => { if (es[0].isIntersecting) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); }, { threshold: .25 }).observe(v);
+        if (!index) new IntersectionObserver((es) => { if (es[0].isIntersecting) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); }, { threshold: .25 }).observe(v);
       });
+
+      /* rails: the Index and the Spec follow the project nearest the middle of the screen; the Index buttons scroll to a project */
+      if (rails) {
+        const cards = [...list.querySelectorAll('.pj')], btns = [...list.querySelectorAll('.ridx button')], specs = [...list.querySelectorAll('.spec')];
+        const hl = list.querySelector('.ridx__hl'), ct = list.querySelector('.rail__ct'), prog = list.querySelector('.rail__prog i');
+        let cur = -1, queued = false;
+        const setCur = (i) => {
+          if (i === cur) return;
+          cur = i;
+          btns.forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+          specs.forEach((s, k) => s.classList.toggle('is-on', k === i));
+          ct.textContent = two(i + 1) + ' / ' + two(cards.length);
+          const li = btns[i].parentNode;
+          hl.style.setProperty('--c', btns[i].style.getPropertyValue('--c'));
+          hl.style.top = li.offsetTop + 'px'; hl.style.height = li.offsetHeight + 'px';
+        };
+        const update = () => {
+          queued = false;
+          const r = list.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > innerHeight + 200) return;
+          const line = innerHeight * 0.45;
+          let best = 0, bs = Infinity;
+          cards.forEach((c, k) => {
+            const b = c.getBoundingClientRect();
+            const off = line < b.top ? b.top - line : line > b.bottom ? line - b.bottom : 0;   // 0 when the middle line crosses the card
+            const s = off * 1000 + Math.abs((b.top + b.bottom) / 2 - line);
+            if (s < bs) { bs = s; best = k; }
+          });
+          setCur(best);
+          prog.style.width = Math.max(0, Math.min(1, (line - r.top) / r.height)) * 100 + '%';
+        };
+        const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+        addEventListener('scroll', queue, { passive: true });
+        addEventListener('resize', () => { cur = -1; queue(); });
+        btns.forEach((b, i) => b.addEventListener('click', () => cards[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })));
+        setCur(0); queue();
+      }
+
+      /* the index layout: point at a project (or focus it) and it shows on the right; click opens the case study.
+         On touch screens, or when the list is narrow, it works as an accordion: tap a project to open it, tap again to go to it. */
+      if (index) {
+        const rows = [...list.querySelectorAll('.idx__row')], panels = [...list.querySelectorAll(':scope > .feat, :scope > .proj')];
+        const vids = panels.map((p) => p.querySelector('video')), seen = new Set();
+        let cur = 0;
+        panels.forEach((p, k) => { p.classList.toggle('is-active', k === 0); p.setAttribute('aria-hidden', k === 0 ? 'false' : 'true'); });
+        rows[0] && rows[0].classList.add('is-active');
+        const sync = () => vids.forEach((v, k) => { if (!v || reduce) return; if (k === cur && seen.has(v)) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); });
+        vids.forEach((v) => { if (v && !reduce) new IntersectionObserver((es) => { if (es[0].isIntersecting) seen.add(v); else seen.delete(v); sync(); }, { threshold: .25 }).observe(v); });
+        const select = (i) => {
+          if (i === cur) return;
+          cur = i;
+          rows.forEach((r, k) => { r.classList.toggle('is-active', k === i); if (k === i) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); });
+          panels.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+          if (vids[i]) { try { vids[i].currentTime = 0; } catch (e) { /* not loaded yet */ } }
+          sync();
+        };
+        rows.forEach((r, i) => {
+          r.addEventListener('pointerenter', (e) => { if (list.dataset.mode === 'index' && e.pointerType === 'mouse') select(i); });
+          r.addEventListener('focus', () => { if (list.dataset.mode === 'index') select(i); });
+          r.addEventListener('click', (e) => { if (list.dataset.mode === 'accordion' && i !== cur) { e.preventDefault(); select(i); } });
+        });
+        const hover = matchMedia('(hover: hover)');
+        const setMode = () => { list.dataset.mode = list.clientWidth >= 800 && hover.matches ? 'index' : 'accordion'; };
+        setMode();
+        if ('ResizeObserver' in window) new ResizeObserver(setMode).observe(list);
+        if (hover.addEventListener) hover.addEventListener('change', setMode);
+      }
     }
   }
 

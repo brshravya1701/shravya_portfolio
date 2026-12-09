@@ -3,176 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About me · Shravya BR</title>
-  <meta name="description" content="Shravya B R, a senior associate product designer in Bangalore with 4+ years of experience. Interests, paintings and kind words from the people I have worked with.">
+  <title>About · Shravya BR</title>
+  <meta name="description" content="About Shravya BR, a senior product designer in Bengaluru with an MSc in Psychology. Work experience, awards and paintings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
-  <link rel="stylesheet" href="styles.css?v=bk1">
-  <link rel="stylesheet" href="about.css?v=ab5">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="styles.css?v=av1">
+  <link rel="stylesheet" href="about.css?v=ab7">
+  <link rel="stylesheet" href="footer.css?v=bf6">
 </head>
-<!-- "ab" is the About page's own theme: a notebook desk with graph paper, a terminal, stickers and sticky notes.
-     data-home: where the home page is, so the side menu and chat links work from here. -->
-<body class="ab" data-home="./">
+<!-- The About page uses the home page's blueprint theme (rulers, guides, mono labels), kept simple:
+     photo and bio, work experience, awards, paintings. The text is plain HTML below; the menu, chat
+     and footer meadow come from side.js / footer.js. data-home tells the menu where the home page is. -->
+<body data-home="./">
 
-  <main class="ab-main" id="top">
-    <div class="ab-top">
-      <a href="./"><span aria-hidden="true">←</span> Home</a>
-      <span>About me</span>
-      <button type="button" class="ab-menu" id="menuBtn" aria-controls="side" aria-expanded="false">Menu <i></i></button>
+  <div class="ruler ruler--l" id="rulerL" aria-hidden="true"></div>
+  <div class="ruler ruler--r" id="rulerR" aria-hidden="true"></div>
+  <div class="guide guide--l" aria-hidden="true"></div>
+  <div class="guide guide--r" aria-hidden="true"></div>
+  <div class="colguide colguide--l" aria-hidden="true"></div>
+  <div class="colguide colguide--r" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__logo" href="./" aria-label="Home"></a>
+    <div class="nav__links">
+      <a href="./#projects">Work</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="./#arcade">Arcade</a>
+      <a href="./#note">Contact</a>
+      <button type="button" class="nav__inspect" data-inspect aria-pressed="false">Inspect <i></i></button>
+      <button type="button" class="nav__menu" id="menuBtn" aria-controls="side" aria-expanded="false">Menu <i></i></button>
     </div>
+  </nav>
 
-    <!-- ✏️ Hero: the desk, the headline and the terminal -->
-    <header class="ab-hero">
-      <div class="ab-stk" aria-hidden="true">
-        <div class="stk tear" style="--x:3%;--y:5%;--r:-3deg">
-          <div class="tear__paper">
-            <svg class="coffee" viewBox="0 0 100 124">
-              <defs>
-                <linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd0a4"/><stop offset=".5" stop-color="#b8793e"/><stop offset="1" stop-color="#5b3416"/></linearGradient>
-                <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-              </defs>
-              <path d="M14 14h72l-7 100a8 8 0 0 1-8 7H29a8 8 0 0 1-8-7z" fill="#f6f1e8" stroke="#d9cfbd" stroke-width="1.2"/>
-              <path d="M17 32h66l-4.6 82a7 7 0 0 1-7 6H28.6a7 7 0 0 1-7-6z" fill="url(#cf)"/>
-              <path d="M22 54c13 9 25-7 38 1s15 14 17 14c-13 5-24-8-37-2s-15-5-18-13z" fill="#fff6e6" opacity=".72"/>
-              <g fill="#fff" opacity=".5" stroke="#fff" stroke-width="1"><rect x="25" y="34" width="21" height="21" rx="5" transform="rotate(-10 35 44)"/><rect x="50" y="38" width="22" height="20" rx="5" transform="rotate(8 61 48)"/><rect x="34" y="72" width="22" height="21" rx="5" transform="rotate(6 45 82)"/></g>
-              <g stroke="#fff" stroke-opacity=".28" stroke-width="1.4"><path d="M31 24l3 94M43 24l1.5 94M56 24v94M69 24l-1.5 94"/></g>
-              <path d="M21 20l5 92" stroke="url(#gl)" stroke-width="5" stroke-linecap="round"/>
-              <ellipse cx="50" cy="14" rx="36" ry="5.5" fill="#fff" opacity=".7" stroke="#d9cfbd"/>
-            </svg>
-            <svg class="pencil" viewBox="0 0 26 150">
-              <rect x="3" y="12" width="20" height="16" rx="4" fill="#f08a9a"/>
-              <rect x="3" y="26" width="20" height="9" fill="#c9ccd3"/><path d="M3 29h20M3 32h20" stroke="#a9acb4" stroke-width=".8"/>
-              <path d="M3 35h20v81H3z" fill="#f6c944"/><path d="M3 35h6v81H3z" fill="#e5ae2c"/><path d="M13 35h2.4v81H13z" fill="#fbe08a" opacity=".7"/>
-              <path d="M3 116l10 29 10-29z" fill="#f1d3a2"/><path d="M9.4 134l3.6 11 3.6-11z" fill="#3b3b3b"/>
-            </svg>
+  <main id="top" class="ab">
+
+    <!-- Photo and a short bio -->
+    <section class="ab-intro" aria-labelledby="ab-hi">
+      <div class="wrap">
+        <div class="rowlab"><span><i class="sq"></i>About me</span><span>Bengaluru</span></div>
+        <h1 class="ab-hi" id="ab-hi"><span>Hi, I’m Shravya.</span> <span class="muted">Senior product designer.</span></h1>
+
+        <div class="ab-row">
+          <figure class="ab-photo rv">
+            <img src="about/portrait.png" width="768" height="656" alt="Portrait of Shravya, smiling, in a pink scarf against a grey mesh wall" decoding="async">
+            <i class="mk mk--tl"></i><i class="mk mk--tr"></i><i class="mk mk--bl"></i><i class="mk mk--br"></i>
+          </figure>
+
+          <div class="ab-bio rv">
+            <p class="ab-lead">Before I was a designer, I was someone who loved to draw, paint, observe and talk to people.</p>
+            <p>My curiosity about people led me to Psychology. My love for creating led me to Product Design.</p>
+            <p>Four years later, I’m still exploring the space where people, creativity and technology meet.</p>
+            <p>And when I’m not designing, you’ll probably find me painting, doodling, or making something just because I felt like it.</p>
+            <p class="ab-links">
+              <a href="./#projects">See the work <span aria-hidden="true">→</span></a>
+              <a href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a href="#" data-link="resume" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+            </p>
           </div>
         </div>
 
-        <div class="stk ticket" style="--x:60%;--y:4%;--r:3deg">
-          <div class="ticket__stub"><span>Ticket Number: 0123456789</span></div>
-          <div class="ticket__body">
-            <p class="ticket__big">Design X<br>Technology</p>
-            <p class="ticket__est">EST.2022 → PRESENT</p>
-            <dl>
-              <div><dt>Time:</dt><dd>Anytime</dd></div>
-              <div><dt>Address:</dt><dd>Bangalore + Online</dd></div>
-            </dl>
-            <p class="ticket__open">Open Worldwide</p>
-          </div>
-        </div>
-
-        <div class="stk archw" style="--x:6%;--y:46%;--r:-2deg">
-          <svg viewBox="0 0 100 140">
-            <defs>
-              <symbol id="fl" viewBox="0 0 24 24"><g fill="#f4a8ba" stroke="#c9718b" stroke-width=".5"><ellipse cx="12" cy="5.2" rx="2.1" ry="4.8"/><ellipse cx="12" cy="5.2" rx="2.1" ry="4.8" transform="rotate(45 12 12)"/><ellipse cx="12" cy="5.2" rx="2.1" ry="4.8" transform="rotate(90 12 12)"/><ellipse cx="12" cy="5.2" rx="2.1" ry="4.8" transform="rotate(135 12 12)"/><ellipse cx="12" cy="5.2" rx="2.1" ry="4.8" transform="rotate(180 12 12)"/><ellipse cx="12" cy="5.2" rx="2.1" ry="4.8" transform="rotate(225 12 12)"/><ellipse cx="12" cy="5.2" rx="2.1" ry="4.8" transform="rotate(270 12 12)"/><ellipse cx="12" cy="5.2" rx="2.1" ry="4.8" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="2.8" fill="#7a4a2a"/></symbol>
-            </defs>
-            <path d="M6 136V50a44 44 0 0 1 88 0v86z" fill="#f6eee2" stroke="#6b5a48" stroke-width="2"/>
-            <path d="M13 130V50a37 37 0 0 1 74 0v80z" fill="none" stroke="#6b5a48" stroke-width="1" opacity=".6"/>
-            <path d="M50 100C49 82 41 72 35 62M50 100c0-18 1-34 1-50M50 100c3-16 10-26 17-36" stroke="#6b8f5e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <use href="#fl" x="21" y="42" width="26" height="26"/><use href="#fl" x="38" y="26" width="26" height="26"/><use href="#fl" x="56" y="46" width="26" height="26"/>
-            <path d="M42 130c-6-14-3-24 3-31h10c6 7 9 17 3 31z" fill="#fffaf3" stroke="#6b5a48" stroke-width="1.6"/>
-            <path d="M16 22l1.4 3.6 3.6 1.4-3.6 1.4L16 32l-1.4-3.6L11 27l3.6-1.4z" fill="#6b5a48"/><path d="M85 40l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#6b5a48"/>
-          </svg>
-        </div>
-
-        <div class="stk led" style="--x:82%;--y:44%;--r:8deg"><div class="led__grid" id="led"></div></div>
+        <dl class="ab-facts rv">
+          <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+          <div><dt>Experience</dt><dd>4+ years</dd></div>
+          <div><dt>Based in</dt><dd>Bengaluru</dd></div>
+          <div><dt>Into</dt><dd>AI, design, UX, psychology, art, books</dd></div>
+        </dl>
       </div>
+    </section>
 
-      <div class="ab-hero__mid">
-        <h1 class="ab-hi">Hi. I’m Shravya</h1>
-        <p class="ab-tag">I think, then I build</p>
+    <!-- Work experience -->
+    <section class="ab-sec" id="experience" aria-labelledby="ab-xp-h">
+      <div class="wrap">
+        <div class="rowlab"><span><i class="sq"></i>Work experience</span><span>2020 – now</span></div>
+        <h2 class="ab-h" id="ab-xp-h">Where I’ve worked</h2>
 
-        <div class="term rvl" id="term" role="group" aria-label="Who I am, as a terminal">
-          <div class="term__bar"><i></i><i></i><i></i><span>Shravya B R</span></div>
-          <div class="term__body">
-            <p class="line cmd"><span class="pr">~ $</span> <span class="typ">whoami</span></p>
-            <p class="line out">Senior Associate Product Designer with <b class="hl">4+ years</b> <b class="gr">experience</b></p>
-            <p class="line cmd"><span class="pr">~ $</span> <span class="typ">ls interests/</span></p>
-            <p class="line out dirs"><span>AI</span>/<span>Designs</span>/<span>UX</span>/<span>Psychology</span>/<span>Art</span>/<span>Books</span></p>
-          </div>
-        </div>
+        <ol class="xp">
+          <li class="xp__i rv">
+            <p class="xp__when"><i class="now" aria-hidden="true"></i>Aug 2025 – Present</p>
+            <div class="xp__body">
+              <h3>Senior Product Designer</h3>
+              <p class="xp__co">TMRW · Aditya Birla Fashion &amp; Retail Ltd.</p>
+              <p>Leading end-to-end UX revamps, AI search tools, and growth funnels for flagship D2C brands to accelerate revenue and eliminate checkout friction.</p>
+              <div class="xp__hl">
+                <p class="xp__hlab">Highlights, May – Jul 2026</p>
+                <ul>
+                  <li><b>Urbano:</b> 15.1K+ installs, 5.2K+ orders, ₹1.03 Cr+ gross sales.</li>
+                  <li>Shipped GenAI, Next-Day Delivery, AOV Builder, and Out-of-Stock Notifier, improving conversion, checkout, and AOV.</li>
+                  <li><b>TIGC:</b> Designed AI Vector Search, GenAI PDP Stories, and Quick Filters to enhance discovery and search performance.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="xp__i rv">
+            <p class="xp__when">Apr 2023 – Jul 2025</p>
+            <div class="xp__body">
+              <h3>Product Designer</h3>
+              <p class="xp__co">TMRW · Aditya Birla Fashion &amp; Retail Ltd.</p>
+              <p>Built multi-brand design systems from 0 to 1 and shipped 50+ projects, leading full brand revamps and transforming complex checkout and return funnels into seamless experiences.</p>
+            </div>
+          </li>
+          <li class="xp__i rv">
+            <p class="xp__when">2020 – 2022</p>
+            <div class="xp__body">
+              <h3>UI/UX Designer</h3>
+              <p class="xp__co">Metafic</p>
+              <p>Designed modular SaaS interfaces and mobile web products, driving user conversion and task completion rates across enterprise platforms.</p>
+            </div>
+          </li>
+        </ol>
       </div>
-    </header>
+    </section>
 
-    <div class="ab-wrap">
+    <!-- Awards -->
+    <section class="ab-sec" id="awards" aria-labelledby="ab-aw-h">
+      <div class="wrap">
+        <div class="rowlab"><span><i class="sq"></i>Awards</span><span>02 recognitions</span></div>
+        <h2 class="ab-h" id="ab-aw-h">Recognition</h2>
 
-      <!-- ✏️ About me -->
-      <section class="ab-s" aria-labelledby="h-about">
-        <p class="ab-pill rvl">About me</p>
-        <div class="ab-two">
-          <div class="ab-bio rvl">
-            <h2 id="h-about" class="hand">A little about me</h2>
-            <p>I’m Shravya, a product designer. I like the moment a messy flow turns simple, and I spend a lot of time on the small edge cases most people never see.</p>
-            <p>So far that has been a Halloween game that sold clothes, a store redesign, a content tool built from scratch, and 2-hour delivery that shoppers can trust. Outside work I paint, read, and think about why people do what they do.</p>
-            <a class="ab-more" href="./#projects">See the work <span aria-hidden="true">→</span></a>
-          </div>
-          <ul class="ab-facts">
-            <li class="rvl" style="--r:-2deg"><b>Role</b><span>Senior Associate Product Designer</span></li>
-            <li class="rvl" style="--r:1.5deg"><b>Experience</b><span>4+ years</span></li>
-            <li class="rvl" style="--r:-1deg"><b>Based in</b><span>Bangalore, working online</span></li>
-            <li class="rvl" style="--r:2deg"><b>Into</b><span>AI, design, UX, psychology, art and books</span></li>
+        <div class="aw">
+          <figure class="aw__card rv">
+            <img src="about/harmony-hero.png" width="800" height="800" loading="lazy" decoding="async" alt="Harmony Hero award card from Legends of TMRW, June 2026, with Shravya’s photo and a note on cross-functional collaboration with Product and Engineering teams">
+          </figure>
+          <ul class="aw__list">
+            <li class="rv">
+              <p class="aw__kick">Legends of TMRW · June 2026</p>
+              <h3>Harmony Hero</h3>
+              <p>For exceptional cross-functional collaboration and ownership while working closely with Product and Engineering teams, from the new Urbano home page to growth initiatives across Urbano and TIGC.</p>
+            </li>
+            <li class="rv">
+              <p class="aw__kick">Urbano · 2 consecutive years</p>
+              <h3>Outstanding Contribution to Urbano Growth</h3>
+              <p>Recognised for two consecutive years for contribution to Urbano’s growth.</p>
+            </li>
           </ul>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ✏️ Current mood -->
-      <section class="ab-s ab-s--tight" aria-labelledby="h-mood">
-        <div class="mood rvl">
-          <div class="mood__disc" aria-hidden="true"><i></i></div>
-          <div class="mood__txt">
-            <p class="ab-pill">Current mood</p>
-            <h2 id="h-mood" class="hand">Tulasi</h2>
-            <p class="mood__sub">Spotify playlist</p>
-          </div>
-          <div class="mood__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- Paintings -->
+    <section class="ab-sec" id="archive" aria-labelledby="ab-ar-h">
+      <div class="wrap">
+        <div class="rowlab"><span><i class="sq"></i>The archive</span><span>09 pieces</span></div>
+        <h2 class="ab-h" id="ab-ar-h">Paintings and doodles</h2>
+        <p class="ab-sub">Before I designed interfaces, I learned to notice. Colours, little details, people, places, the way light falls on a wall. Painting taught me to look a little longer. This is a collection of things I made simply because I felt like making them.</p>
+
+        <div class="gal" id="gal">
+          <button type="button" class="gal__i rv"><img src="about/art-1.jpg" width="1024" height="794" loading="lazy" decoding="async" alt="Painting of a butterfly"></button>
+          <button type="button" class="gal__i rv"><img src="about/art-2.jpg" width="768" height="1024" loading="lazy" decoding="async" alt="Painting of the Eiffel Tower at night"></button>
+          <button type="button" class="gal__i rv"><img src="about/art-3.jpg" width="833" height="1024" loading="lazy" decoding="async" alt="Painting of a candlelit scene"></button>
+          <button type="button" class="gal__i rv"><img src="about/art-4.jpg" width="817" height="1024" loading="lazy" decoding="async" alt="Painting of the Buddha"></button>
+          <button type="button" class="gal__i rv"><img src="about/art-5.jpg" width="768" height="1024" loading="lazy" decoding="async" alt="Hand-painted phone cases"></button>
+          <button type="button" class="gal__i rv"><img src="about/art-6.jpg" width="1024" height="765" loading="lazy" decoding="async" alt="Landscape painting of a canal"></button>
+          <button type="button" class="gal__i rv"><img src="about/art-7.jpg" width="820" height="1024" loading="lazy" decoding="async" alt="Painting of a river in autumn"></button>
+          <button type="button" class="gal__i rv"><img src="about/art-8.jpg" width="1024" height="788" loading="lazy" decoding="async" alt="Painting of a reading nook by a window"></button>
+          <button type="button" class="gal__i rv"><img src="about/art-9.png" width="812" height="798" loading="lazy" decoding="async" alt="Sketch of a café"></button>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ✏️ The archive -->
-      <section class="ab-s" aria-labelledby="h-arch">
-        <p class="ab-pill rvl">The archive</p>
-        <h2 id="h-arch" class="ab-lead rvl">Before I designed interfaces, I learned to notice. Colours, little details, people, places, the way light falls on a wall. Painting taught me to look a little longer. This is a collection of things I made simply because I felt like making them.</h2>
-        <div class="ab-gal" id="gallery">
-          <figure class="pol rvl" style="--r:-3deg;--ar:4/5"><div class="pol__img"><span>No. 01</span></div></figure>
-          <figure class="pol rvl" style="--r:2deg;--ar:1/1"><div class="pol__img"><span>No. 02</span></div></figure>
-          <figure class="pol rvl" style="--r:-1.5deg;--ar:4/5"><div class="pol__img"><span>No. 03</span></div></figure>
-          <figure class="pol rvl" style="--r:2.5deg;--ar:5/4"><div class="pol__img"><span>No. 04</span></div></figure>
-          <figure class="pol rvl" style="--r:-2.5deg;--ar:4/5"><div class="pol__img"><span>No. 05</span></div></figure>
-          <figure class="pol rvl" style="--r:1.5deg;--ar:1/1"><div class="pol__img"><span>No. 06</span></div></figure>
-        </div>
-      </section>
-
-      <!-- ✏️ Kind words -->
-      <section class="ab-s" aria-labelledby="h-words">
-        <p class="ab-pill rvl">Kind words from collaborators</p>
-        <h2 id="h-words" class="hand ab-words__h rvl">Team: behind the brands</h2>
-        <div class="ab-notes">
-          <figure class="note rvl" style="--c:var(--yellow);--r:-1.6deg"><blockquote><p>Shravya brings a strong balance of visual craft and product thinking. She moves fast, adapts quickly, and consistently pushes experiences toward better usability and conversion.</p></blockquote><figcaption><b>Muhammed Jaseem</b><span>Associate Director, Product Design</span></figcaption></figure>
-          <figure class="note rvl" style="--c:var(--pink);--r:1.4deg"><blockquote><p>Working with Shravya is always collaborative and energetic. She has a sharp eye for details and always looks for ways to make experiences feel more intuitive and engaging.</p></blockquote><figcaption><b>Mohana Swetha Nune</b><span>Senior Product Designer</span></figcaption></figure>
-          <figure class="note rvl" style="--c:var(--mint);--r:-1deg"><blockquote><p>Shravya approaches every problem with curiosity and creativity. From research to polished UI, she brings thoughtful ideas that genuinely improve the user journey.</p></blockquote><figcaption><b>Jana</b><span>Product Designer</span></figcaption></figure>
-          <figure class="note rvl" style="--c:var(--sky);--r:1.8deg"><blockquote><p>Shravya communicates ideas clearly and designs with scalability in mind. Working with her is really awesome.</p></blockquote><figcaption><b>Mouli Mohana Raja</b><span>Product Designer</span></figcaption></figure>
-          <figure class="note rvl" style="--c:var(--lilac);--r:-1.4deg"><blockquote><p>One thing that stands out about Shravya is her willingness to explore and iterate. She’s always open to feedback and constantly refining her work to make it stronger. And of course she is our Maggie fairy.</p></blockquote><figcaption><b>Cheerla Sushmitha</b><span>Product Designer</span></figcaption></figure>
-          <figure class="note rvl" style="--c:var(--peach);--r:1.2deg"><blockquote><p>Shravya has a great sense for modern commerce experiences. Her designs balance aesthetics and usability really well, especially in fast-paced environments.</p></blockquote><figcaption><b>Poorvika Ithal</b><span>Associate Product Designer</span></figcaption></figure>
-        </div>
-      </section>
-    </div>
-
-    <footer class="ab-foot">
-      <p class="ab-foot__name hand">Shravya B R</p>
-      <p class="ab-foot__sub">Thanks for stopping by.</p>
-      <ul class="ab-foot__links" id="abLinks"></ul>
-      <a class="ab-more" href="./#projects"><span aria-hidden="true">←</span> Back to the work</a>
-    </footer>
   </main>
+
+  <!-- Paintings, enlarged -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Painting, enlarged" hidden>
+    <img id="lbImg" alt="">
+    <button type="button" class="lb__x" id="lbX">Close</button>
+    <button type="button" class="lb__n lb__n--p" id="lbP" aria-label="Previous painting">←</button>
+    <button type="button" class="lb__n lb__n--n" id="lbN" aria-label="Next painting">→</button>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <noscript><p style="padding:24px;text-align:center">This portfolio needs JavaScript for the menu. Please enable it.</p></noscript>
+  <noscript><p style="padding:120px 24px;text-align:center">This portfolio needs JavaScript for the menu. Please enable it.</p></noscript>
 
-  <script src="content.js?v=bk6"></script>
-  <script src="side.js?v=nn2"></script>
-  <script src="about.js?v=ab1"></script>
-  <script src="case.js?v=nn1"></script>
+  <script src="content.js?v=bk17"></script>
+  <script src="side.js?v=av1"></script>
+  <script src="footer.js?v=bf6"></script>
+  <script src="about.js?v=ab7"></script>
 </body>
 </html>

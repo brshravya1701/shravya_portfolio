@@ -242,7 +242,7 @@
     sending = true; go.disabled = true;
     const name = isTyped ? typed.value.trim() : '';
     const body = msg + '\n\n— ' + (name || (hasInk ? 'a visitor (signed by hand on the page)' : 'a visitor'));
-    const to = S.email || 'hello@example.com';
+    const to = S.email || 'brshravya170@gmail.com';
     const href = 'mailto:' + to + '?subject=' + encodeURIComponent(N.subject || 'A note from your portfolio') + '&body=' + encodeURIComponent(body);
     paper.classList.remove('is-shake', 'is-back'); paper.classList.add('is-fly');
     setTimeout(() => { const a = document.createElement('a'); a.href = href; a.hidden = true; document.body.appendChild(a); a.click(); a.remove(); say('Your mail app should open with the note. If not, write to ' + to + '.'); }, reduce ? 0 : 700);
