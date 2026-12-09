@@ -64,7 +64,7 @@
   let n = 0;
   const row = (it, ext) => {
     n++;
-    const outside = /^(https?:|mailto:)/.test(it.href);
+    const outside = /^(https?:|mailto:)/.test(it.href) || /\.pdf$/i.test(it.href);
     return '<li><a href="' + esc(home(it.href)) + '"' + (it.soon ? ' data-soon' : '') + (outside && !it.href.startsWith('mailto:') ? ' target="_blank" rel="noopener"' : '') + '>' +
       '<span class="n">' + pad(n) + '.</span><span class="l">' + esc(it.label) + '</span>' +
       '<svg class="arr" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">' + (ext ? '<path d="M3 9l6-6M4 3h5v5"/>' : '<path d="M1.5 6h8.5M7 3l3 3-3 3"/>') + '</svg></a></li>';

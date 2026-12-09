@@ -28,8 +28,8 @@ window.SITE = {
     muted: "experiences.",
     // <b> = company names (dark), <em> = key phrases (medium weight)
     intro:
-      "<em>Senior product designer</em> based in <b>Bengaluru</b>, with <em>4 years</em> at <b>Aditya Birla Fashion &amp; Retail Ltd.</b> " +
-      "and an <em>MSc in Psychology</em>, bringing together design, curiosity, and an understanding of people.",
+      "<em>Senior product designer</em> based in <b>Bengaluru</b>, with <em>4.5+ years</em> of experience and an <em>MSc in Psychology</em>, " +
+      "now at <b>Aditya Birla Fashion &amp; Retail Ltd.</b>, bringing together design, curiosity, and an understanding of people.",
     tldr:
       "At <b>TMRW</b> I design <em>conversion-focused experiences</em> for fashion e-commerce brands. " +
       "<b>Urbano</b>: 15.1K+ installs, 5.2K+ orders, ₹1.03 Cr+ gross sales.",
@@ -159,7 +159,7 @@ window.SITE = {
       { label: "Email", href: "mailto:brshravya170@gmail.com" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/shravya-b-r-6a71111b8/" },
       { label: "GitHub", href: "#", soon: true },
-      { label: "Resume", href: "https://drive.google.com/file/d/1ZKq3P_CyOAfsxQD7jiPj6kjBXzTaLkD3/view" },
+      { label: "Resume", href: "Shravya-BR-Resume.pdf" },
     ],
   },
 
@@ -175,7 +175,7 @@ window.SITE = {
     chips: ["What does Shravya do?", "What should I look at first?", "How can I reach Shravya?"],
     replies: [
       { keys: ["hi", "hello", "hey", "yo"], a: "Hello! What would you like to know about Shravya?" },
-      { keys: ["do", "does", "who", "role", "job", "designer", "about", "background"], a: "Shravya is a senior product designer based in Bengaluru, with 4 years at Aditya Birla Fashion & Retail Ltd. (TMRW) and an MSc in Psychology. The work: conversion-focused experiences for fashion e-commerce brands." },
+      { keys: ["do", "does", "who", "role", "job", "designer", "about", "background"], a: "Shravya is a senior product designer based in Bengaluru, with 4.5+ years of experience and an MSc in Psychology, now at Aditya Birla Fashion & Retail Ltd. (TMRW). The work: conversion-focused experiences for fashion e-commerce brands." },
       { keys: ["first", "look", "start", "best", "show", "favourite", "favorite"], a: "Start with [Urban Escape](#projects), a Halloween game that sold clothes. Then NautiNati, a store redesign for kids' fashion, TIGC, where AI search got much easier to find, CMS Collections, a 0 to 1 internal tool, and Bewakoof, where 2-hour delivery had to be easy to trust." },
       { keys: ["work", "project", "projects", "case", "portfolio"], a: "There are five case studies in [Selected work](#projects): Urban Escape (a game for Urbano), the NautiNati store redesign, AI search for TIGC, CMS Collections and Bewakoof Flash Delivery." },
       { keys: ["reach", "contact", "email", "mail", "talk", "connect", "message"], a: "Email is quickest: [brshravya170@gmail.com](mailto:brshravya170@gmail.com). Shravya usually replies within a day." },

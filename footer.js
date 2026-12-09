@@ -14,7 +14,9 @@
   const SITE = window.SITE || {};
   const links = (SITE.side && SITE.side.links) || [];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ext = (h) => /^https?:/.test(h);
+  const HOME = document.body.dataset.home || '';   // '../' on case studies, so a relative file like the resume still works
+  const ext = (h) => /^https?:/.test(h) || /\.pdf$/i.test(h);
+  const href = (h) => (HOME && !/^(https?:|mailto:|#)/.test(h) ? HOME + h : h);
   const MAX = 24;
 
   /* ---------- sprites, in cells ---------- */
@@ -37,7 +39,7 @@
   })();
 
   /* ---------- markup ---------- */
-  const linkHtml = links.map((l) => '<li><a href="' + esc(l.href) + '"' + (ext(l.href) ? ' target="_blank" rel="noopener"' : '') + (l.soon ? ' data-soon' : '') + '>' + esc(l.label) + '</a></li>').join('');
+  const linkHtml = links.map((l) => '<li><a href="' + esc(href(l.href)) + '"' + (ext(l.href) ? ' target="_blank" rel="noopener"' : '') + (l.soon ? ' data-soon' : '') + '>' + esc(l.label) + '</a></li>').join('');
   const foot = document.createElement('footer');
   foot.className = 'mf' + (document.querySelector('.guide--l') ? ' mf--ruled' : '');
   foot.setAttribute('aria-label', 'Footer');

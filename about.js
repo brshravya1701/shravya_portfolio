@@ -10,7 +10,8 @@
   const menuLinks = (S.side && S.side.links) || [];
   document.querySelectorAll('[data-link]').forEach((a) => {
     const l = menuLinks.find((x) => x.label.toLowerCase() === a.dataset.link);
-    if (l && /^https?:/.test(l.href)) a.href = l.href; else a.hidden = true;
+    const home = document.body.dataset.home || '';
+    if (l && l.href && l.href !== '#') a.href = /^(https?:|mailto:)/.test(l.href) ? l.href : home + l.href; else a.hidden = true;
   });
 
   /* ---------- toast, soon links, inspect (same as the home page) ---------- */
